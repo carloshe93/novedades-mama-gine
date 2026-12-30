@@ -1,0 +1,601 @@
+{
+ "version": 1,
+ "generado": "2026-12-30T21:49:43Z",
+ "organos": {
+  "mama": "Mama",
+  "endometrio": "Endometrio",
+  "cervix": "Cérvix",
+  "ovario": "Ovario",
+  "otros": "Vulva, vagina y otros"
+ },
+ "temas": {
+  "diagnostico": "Diagnóstico y cribado",
+  "cirugia": "Cirugía",
+  "axila": "Axila y ganglios",
+  "adyuvancia": "Adyuvancia y radioterapia",
+  "prevencion": "Prevención y riesgo",
+  "seguimiento": "Seguimiento",
+  "guia": "Guías y consensos"
+ },
+ "relevancia": {
+  "alta": "Alta",
+  "media": "Media",
+  "baja": "Baja"
+ },
+ "revisiones": [
+  {
+   "fecha": "2026-12-30",
+   "ventana": "16–30 dic 2026"
+  }
+ ],
+ "articulos": [
+  {
+   "id": "sabcs2026-gs2-5",
+   "pmid": "",
+   "organos": [
+    "mama"
+   ],
+   "temas": [
+    "axila",
+    "cirugia",
+    "adyuvancia"
+   ],
+   "revision": "2026-12-30",
+   "imprescindible": true,
+   "orden": 1,
+   "relevancia": "alta",
+   "fuente": "congreso",
+   "titular": "POSNOC: omitir el tratamiento axilar con 1–2 macrometástasis no alcanza la no inferioridad",
+   "cita": "Goyal A, et al. SABCS 2026, comunicación GS2-5.",
+   "diseno": "Ensayo aleatorizado de no inferioridad",
+   "n": "1.900",
+   "dato": "Recidiva axilar a 5 años 1,7 % vs 0,6 %; diferencia 1,07 puntos (IC 95 % 0,05–2,27), margen 2. Linfedema en 3 años (LBCQ) 13,5 % vs 22,9 %",
+   "mensaje": "Aproximadamente una recidiva axilar más por cada 100 mujeres, a cambio de unas 9 menos con linfedema.",
+   "ojo": "Datos de congreso. Por intención de tratar sí se cumplió el margen (0,78; −0,27 a 1,94).",
+   "nota": "",
+   "doi": "",
+   "url": "https://www.cancernetwork.com/view/omitting-axillary-treatment-reduces-lymphedema-but-misses-non-inferiority-margin-in-breast-cancer"
+  },
+  {
+   "id": "43164535",
+   "pmid": "43164535",
+   "organos": [
+    "mama"
+   ],
+   "temas": [
+    "cirugia",
+    "axila"
+   ],
+   "revision": "2026-12-30",
+   "imprescindible": true,
+   "orden": 2,
+   "relevancia": "alta",
+   "fuente": "abstract",
+   "titular": "AMATERAS-BC: omitir la cirugía en HER2 positivo con respuesta clínica completa",
+   "cita": "Shigematsu H, Fujisawa T, Kajikawa R, et al. J Clin Oncol. 2026:JCO2602543.",
+   "diseno": "Ensayo confirmatorio de un solo brazo",
+   "n": "195 con respuesta completa",
+   "dato": "Libre de metástasis a distancia a 3 años 98,5 % (95,3–99,5; umbral 93 %); recidiva locorregional 1,5 % (0,4–4,1)",
+   "mensaje": "Cumple su objetivo, pero sin grupo control.",
+   "ojo": "No demuestra equivalencia con la cirugía; mediana de 4,3 años.",
+   "nota": "",
+   "doi": "10.1200/JCO-26-02543",
+   "url": ""
+  },
+  {
+   "id": "43223208",
+   "pmid": "43223208",
+   "organos": [
+    "mama"
+   ],
+   "temas": [
+    "adyuvancia"
+   ],
+   "revision": "2026-12-30",
+   "imprescindible": true,
+   "orden": 3,
+   "relevancia": "alta",
+   "fuente": "abstract",
+   "titular": "Young Boost: 26 Gy frente a 16 Gy en ≤50 años, menos recidiva y más fibrosis",
+   "cita": "Bosma SCJ, van Werkhoven E, Bartelink H, et al. Lancet Oncol. 2026.",
+   "diseno": "Ensayo aleatorizado de fase 3",
+   "n": "2.421",
+   "dato": "Recidiva local a 10 años 2,8 % vs 4,4 % (HR 0,61; 0,39–0,96); fibrosis moderada o grave 48 % vs 27 %",
+   "mensaje": "Los autores no apoyan escalar la dosis de forma rutinaria.",
+   "ojo": "Reclutamiento de 2004 a 2011; fibrosis valorada en 825 pacientes.",
+   "nota": "",
+   "doi": "10.1016/S1470-2045(26)00518-8",
+   "url": ""
+  },
+  {
+   "id": "43111415",
+   "pmid": "43111415",
+   "organos": [
+    "mama"
+   ],
+   "temas": [
+    "adyuvancia"
+   ],
+   "revision": "2026-12-30",
+   "imprescindible": true,
+   "orden": 4,
+   "relevancia": "alta",
+   "fuente": "abstract",
+   "titular": "lidERA: giredestrant adyuvante mejora la supervivencia libre de enfermedad invasiva",
+   "cita": "Geyer CE Jr, Bardia A, Hurvitz SA, et al. N Engl J Med. 2026;395(23):2293-2305.",
+   "diseno": "Ensayo aleatorizado de fase 3, abierto",
+   "n": "4.170",
+   "dato": "Recidiva invasiva o muerte 6,7 % vs 9,4 % (HR 0,70; 0,57–0,87)",
+   "mensaje": "Aprobado por la FDA el 23 de noviembre de 2026.",
+   "ojo": "Mediana de 32,3 meses; supervivencia global inmadura; bradicardia 11,3 % vs 3,2 %.",
+   "nota": "",
+   "doi": "10.1056/NEJMoa2608669",
+   "url": ""
+  },
+  {
+   "id": "43250815",
+   "pmid": "43250815",
+   "organos": [
+    "endometrio"
+   ],
+   "temas": [
+    "axila",
+    "cirugia",
+    "diagnostico"
+   ],
+   "revision": "2026-12-30",
+   "imprescindible": true,
+   "orden": 5,
+   "relevancia": "alta",
+   "fuente": "abstract",
+   "titular": "FRANCOGYN: la clasificación molecular no sustituye al ganglio centinela",
+   "cita": "Adama B, Camille M, Aymeline L, et al. J Gynecol Obstet Hum Reprod. 2026:103364.",
+   "diseno": "Cohorte retrospectiva multicéntrica",
+   "n": "269",
+   "dato": "Centinela afectado 8,1 % (19/235): MMRd 12,9 %, POLEmut 11,1 %, p53abn 10,5 %, NSMP 3,2 %",
+   "mensaje": "Ningún subgrupo permite, por sí solo, prescindir de la estadificación ganglionar.",
+   "ojo": "Clasificación completa en 121; el dato de POLEmut depende de una paciente.",
+   "nota": "",
+   "doi": "10.1016/j.jogoh.2026.103364",
+   "url": ""
+  },
+  {
+   "id": "43209828",
+   "pmid": "43209828",
+   "organos": [
+    "mama"
+   ],
+   "temas": [
+    "axila",
+    "cirugia"
+   ],
+   "revision": "2026-12-30",
+   "imprescindible": false,
+   "orden": 6,
+   "relevancia": "media",
+   "fuente": "abstract",
+   "titular": "Carga axilar alta en candidatas a omitir el ganglio centinela",
+   "cita": "Rejmer C, Bendahl PO, Alkner S, et al. BJS Open. 2026;10(6).",
+   "diseno": "Registro nacional sueco",
+   "n": "13.212",
+   "dato": "≥4 ganglios positivos en 0,5 %; 0/2.499 en tumores <8 mm",
+   "mensaje": "Es muy infrecuente con criterios ASCO.",
+   "ojo": "No cubre la afectación limitada (1–3 ganglios).",
+   "nota": "",
+   "doi": "10.1093/bjsopen/zrag169",
+   "url": ""
+  },
+  {
+   "id": "43231472",
+   "pmid": "43231472",
+   "organos": [
+    "mama"
+   ],
+   "temas": [
+    "axila",
+    "cirugia"
+   ],
+   "revision": "2026-12-30",
+   "imprescindible": false,
+   "orden": 7,
+   "relevancia": "media",
+   "fuente": "abstract",
+   "titular": "Trazadores para el ganglio centinela",
+   "cita": "Yong EY, Lim BSY, Wong HC, et al. JAMA Surg. 2026.",
+   "diseno": "Metaanálisis en red, 62 estudios",
+   "n": "10.510",
+   "dato": "Frente a azul: fluorescencia OR 2,73 (1,80–4,12); isótopo OR 2,44 (1,49–4,00)",
+   "mensaje": "Verde de indocianina o fluoresceína e isótopo superan al azul solo.",
+   "ojo": "Solo 8 ensayos aleatorizados; confianza baja o muy baja.",
+   "nota": "",
+   "doi": "10.1001/jamasurg.2026.6079",
+   "url": ""
+  },
+  {
+   "id": "43253707",
+   "pmid": "43253707",
+   "organos": [
+    "mama"
+   ],
+   "temas": [
+    "axila",
+    "cirugia"
+   ],
+   "revision": "2026-12-30",
+   "imprescindible": false,
+   "orden": 8,
+   "relevancia": "media",
+   "fuente": "abstract",
+   "titular": "Omitir la linfadenectomía tras neoadyuvancia en cN2–3 o carga alta",
+   "cita": "Mokbel K, Abu-Gheida I, Al-Shamsi HO, et al. Am J Surg. 2026;265:117459.",
+   "diseno": "Revisión de 7 cohortes",
+   "n": "581",
+   "dato": "Recidiva axilar 1,89 % (0,95–3,36)",
+   "mensaje": "Recidiva axilar infrecuente en respondedoras seleccionadas.",
+   "ojo": "No establece equivalencia; irradiación ganglionar habitual.",
+   "nota": "",
+   "doi": "10.1016/j.amjsurg.2026.117459",
+   "url": ""
+  },
+  {
+   "id": "43250654",
+   "pmid": "43250654",
+   "organos": [
+    "mama"
+   ],
+   "temas": [
+    "adyuvancia"
+   ],
+   "revision": "2026-12-30",
+   "imprescindible": false,
+   "orden": 9,
+   "relevancia": "baja",
+   "fuente": "abstract",
+   "titular": "Inhibidor de CDK4/6 durante o después de la radioterapia",
+   "cita": "Song Y, Wu H, Luo Q, et al. Breast. 2026;91:104987.",
+   "diseno": "Retrospectivo, dos centros",
+   "n": "94",
+   "dato": "Neutropenia de grado ≥3: 22,7 % vs 0 %",
+   "mensaje": "El uso simultáneo aumenta la toxicidad hematológica aguda.",
+   "ojo": "Muestra pequeña; sin toxicidad tardía.",
+   "nota": "",
+   "doi": "10.1016/j.breast.2026.104987",
+   "url": ""
+  },
+  {
+   "id": "43256966",
+   "pmid": "43256966",
+   "organos": [
+    "mama"
+   ],
+   "temas": [
+    "seguimiento",
+    "diagnostico"
+   ],
+   "revision": "2026-12-30",
+   "imprescindible": false,
+   "orden": 10,
+   "relevancia": "media",
+   "fuente": "abstract",
+   "titular": "Densidad mamográfica y cáncer contralateral",
+   "cita": "Bodelon C, Mullooly M, Aiello Bowles EJ, et al. Int J Cancer. 2026.",
+   "diseno": "Casos y controles anidado",
+   "n": "304 casos y 597 controles",
+   "dato": ">30 % vs ≤10 %: OR 2,06 (1,13–3,75) antes del tratamiento",
+   "mensaje": "La densidad alta antes y después del diagnóstico se asocia a más riesgo.",
+   "ojo": "Observacional; no define una pauta de seguimiento.",
+   "nota": "",
+   "doi": "10.1002/ijc.70884",
+   "url": ""
+  },
+  {
+   "id": "43243710",
+   "pmid": "43243710",
+   "organos": [
+    "endometrio"
+   ],
+   "temas": [
+    "axila",
+    "cirugia"
+   ],
+   "revision": "2026-12-30",
+   "imprescindible": false,
+   "orden": 11,
+   "relevancia": "media",
+   "fuente": "abstract",
+   "titular": "Localización de los centinelas positivos en endometrio",
+   "cita": "Nowosielski K, Zębalski M, Laskiewicz M, et al. Surg Oncol. 2026;70:102634.",
+   "diseno": "Retrospectivo unicéntrico",
+   "n": "224",
+   "dato": "6 de 23 con ganglios positivos (26,1 %) solo en posición atípica",
+   "mensaje": "El muestreo selectivo de posiciones típicas podría infraestadificar.",
+   "ojo": "No mide resultados tras fallo real del mapeo.",
+   "nota": "",
+   "doi": "10.1016/j.suronc.2026.102634",
+   "url": ""
+  },
+  {
+   "id": "43233820",
+   "pmid": "43233820",
+   "organos": [
+    "endometrio"
+   ],
+   "temas": [
+    "seguimiento"
+   ],
+   "revision": "2026-12-30",
+   "imprescindible": false,
+   "orden": 12,
+   "relevancia": "media",
+   "fuente": "abstract",
+   "titular": "Cuándo recidiva el cáncer de endometrio inicial",
+   "cita": "Taylor S, Pareja R, Gilbert L, et al. Int J Gynecol Cancer. 2026;37(2):105710.",
+   "diseno": "Análisis conjunto de 10 ensayos de fase 3",
+   "n": "7.989",
+   "dato": "Recidiva anual 5,2 % el primer año y 1,8 % el quinto; 15,6 % a 5 años",
+   "mensaje": "El riesgo se concentra en los primeros años.",
+   "ojo": "Datos reconstruidos de curvas; no valida reducir revisiones.",
+   "nota": "",
+   "doi": "10.1016/j.ijgc.2026.105710",
+   "url": ""
+  },
+  {
+   "id": "43204993",
+   "pmid": "43204993",
+   "organos": [
+    "endometrio"
+   ],
+   "temas": [
+    "adyuvancia",
+    "diagnostico"
+   ],
+   "revision": "2026-12-30",
+   "imprescindible": false,
+   "orden": 13,
+   "relevancia": "media",
+   "fuente": "abstract",
+   "titular": "Riesgo ESMO 2022 frente a ESGO-ESTRO-ESP 2025",
+   "cita": "Kildal W, Kristensen GB, Pradhan M, et al. Int J Gynecol Cancer. 2026;37(1):105696.",
+   "diseno": "Cohorte de Oslo",
+   "n": "1.191",
+   "dato": "El 12 % cambia de grupo; índice C 0,728 y 0,720",
+   "mensaje": "Discriminan el pronóstico de forma similar.",
+   "ojo": "Pacientes de 2006–2017.",
+   "nota": "",
+   "doi": "10.1016/j.ijgc.2026.105696",
+   "url": ""
+  },
+  {
+   "id": "43243471",
+   "pmid": "43243471",
+   "organos": [
+    "endometrio"
+   ],
+   "temas": [
+    "cirugia",
+    "prevencion"
+   ],
+   "revision": "2026-12-30",
+   "imprescindible": false,
+   "orden": 14,
+   "relevancia": "media",
+   "fuente": "abstract",
+   "titular": "Hiperplasia atípica sin tratamiento estándar",
+   "cita": "Florio P, Franchini M, Cianferoni L, et al. Obstet Gynecol. 2026.",
+   "diseno": "Cohorte retrospectiva",
+   "n": "49",
+   "dato": "Cáncer oculto 38,8 % (19/49); las 30 restantes progresaron",
+   "mensaje": "La resección local no erradicó la enfermedad.",
+   "ojo": "Serie muy seleccionada; el 100 % no es extrapolable.",
+   "nota": "",
+   "doi": "10.1097/AOG.0000000000006509",
+   "url": ""
+  },
+  {
+   "id": "43198328",
+   "pmid": "43198328",
+   "organos": [
+    "cervix"
+   ],
+   "temas": [
+    "cirugia"
+   ],
+   "revision": "2026-12-30",
+   "imprescindible": false,
+   "orden": 15,
+   "relevancia": "media",
+   "fuente": "abstract",
+   "titular": "Traquelectomía según perfiles ConCerv y GOG-0278",
+   "cita": "Sekiyama K, Nagano T, Yamauchi K, et al. Gynecol Oncol. 2026;216:71-79.",
+   "diseno": "Retrospectivo multicéntrico",
+   "n": "124",
+   "dato": "Libre de recidiva a 3 años: 97,4 %, 96,6 % y 76,4 %",
+   "mensaje": "Riesgo relevante fuera de ambos perfiles.",
+   "ojo": "Clasificación con datos posoperatorios.",
+   "nota": "",
+   "doi": "10.1016/j.ygyno.2026.12.005",
+   "url": ""
+  },
+  {
+   "id": "43242508",
+   "pmid": "43242508",
+   "organos": [
+    "cervix"
+   ],
+   "temas": [
+    "seguimiento"
+   ],
+   "revision": "2026-12-30",
+   "imprescindible": false,
+   "orden": 16,
+   "relevancia": "media",
+   "fuente": "abstract",
+   "titular": "VPH en el seguimiento del cáncer de cérvix",
+   "cita": "Brynda D, Slama J, Nemejcova K, et al. J Gynecol Oncol. 2026.",
+   "diseno": "Retrospectivo unicéntrico",
+   "n": "343",
+   "dato": "Sensibilidad 75 % vs 33,3 %",
+   "mensaje": "Más útil tras cirugía conservadora que tras histerectomía.",
+   "ojo": "Solo 22 recidivas.",
+   "nota": "",
+   "doi": "10.3802/jgo.2027.38.e61",
+   "url": ""
+  },
+  {
+   "id": "43196259",
+   "pmid": "43196259",
+   "organos": [
+    "cervix"
+   ],
+   "temas": [
+    "diagnostico"
+   ],
+   "revision": "2026-12-30",
+   "imprescindible": false,
+   "orden": 17,
+   "relevancia": "media",
+   "fuente": "abstract",
+   "titular": "Tinción dual p16/Ki-67 semicuantitativa",
+   "cita": "Baena A, Egemen D, Clarke MA, et al. Int J Cancer. 2026.",
+   "diseno": "Cohorte IRIS",
+   "n": "4.737",
+   "dato": "AUC para CIN3+ 0,85 vs 0,77",
+   "mensaje": "Discrimina mejor que la citología en mujeres VPH positivas.",
+   "ojo": "Recuento manual; falta validar su uso rutinario.",
+   "nota": "",
+   "doi": "10.1002/ijc.70865",
+   "url": ""
+  },
+  {
+   "id": "43253995",
+   "pmid": "43253995",
+   "organos": [
+    "ovario"
+   ],
+   "temas": [
+    "cirugia"
+   ],
+   "revision": "2026-12-30",
+   "imprescindible": false,
+   "orden": 18,
+   "relevancia": "media",
+   "fuente": "abstract",
+   "titular": "Tumor de la granulosa del adulto: factores pronósticos",
+   "cita": "Bergamini A, Saponaro C, Hanvic B, et al. Int J Gynecol Cancer. 2026;37(2):104965.",
+   "diseno": "Retrospectivo multicéntrico",
+   "n": "585",
+   "dato": "Supervivencia a 5 años: libre de enfermedad 78 %, global 98 %",
+   "mensaje": "La cirugía conservadora se asocia a peor supervivencia libre de enfermedad.",
+   "ojo": "Sin efecto demostrado de la conservación en supervivencia global.",
+   "nota": "",
+   "doi": "10.1016/j.ijgc.2026.104965",
+   "url": ""
+  },
+  {
+   "id": "43229377",
+   "pmid": "43229377",
+   "organos": [
+    "ovario"
+   ],
+   "temas": [
+    "cirugia",
+    "adyuvancia"
+   ],
+   "revision": "2026-12-30",
+   "imprescindible": false,
+   "orden": 19,
+   "relevancia": "baja",
+   "fuente": "abstract",
+   "titular": "Retraso de la quimioterapia tras citorreducción",
+   "cita": "Ronsini C, Sciarra FA, Donna MCD, et al. J Obstet Gynaecol Res. 2027;53(1).",
+   "diseno": "Retrospectivo multicéntrico",
+   "n": "110",
+   "dato": "OR 2,71 (1,19–6,35)",
+   "mensaje": "La linfadenectomía aórtica se asocia a iniciar después de 60 días.",
+   "ojo": "Muestra pequeña; posible confusión.",
+   "nota": "",
+   "doi": "10.1111/jog.70640",
+   "url": ""
+  },
+  {
+   "id": "43254102",
+   "pmid": "43254102",
+   "organos": [
+    "cervix"
+   ],
+   "temas": [
+    "guia",
+    "diagnostico",
+    "prevencion"
+   ],
+   "revision": "2026-12-30",
+   "imprescindible": false,
+   "orden": 20,
+   "relevancia": "media",
+   "fuente": "abstract",
+   "titular": "Cribado de cérvix en inmunodeprimidas: consenso francés",
+   "cita": "Brun JL, Bernard V, Mathian A, et al. Gynecol Obstet Fertil Senol. 2026.",
+   "diseno": "Consenso formal, método Delphi",
+   "n": "25 expertos y 63 revisores",
+   "dato": "Citología anual de 25 a 29 años; VPH desde los 30, cada 3 años si es negativa",
+   "mensaje": "Cribado más frecuente en mujeres de alto riesgo.",
+   "ojo": "Puede no coincidir con el programa español.",
+   "nota": "",
+   "doi": "10.1016/j.gofs.2026.12.004",
+   "url": ""
+  },
+  {
+   "id": "43245037",
+   "pmid": "43245037",
+   "organos": [
+    "mama",
+    "otros"
+   ],
+   "temas": [
+    "guia",
+    "seguimiento"
+   ],
+   "revision": "2026-12-30",
+   "imprescindible": false,
+   "orden": 21,
+   "relevancia": "media",
+   "fuente": "sin-abstract",
+   "titular": "Síndrome genitourinario de la menopausia con cáncer de mama o alto riesgo",
+   "cita": "Kling JM, Babb C, Christmas M, et al. Menopause. 2027;34(1):3-19.",
+   "diseno": "Consenso",
+   "n": "",
+   "dato": "",
+   "mensaje": "Actualización del consenso de The Menopause Society e ISSWSH.",
+   "ojo": "PubMed no ofrece resumen; recomendaciones no comentadas.",
+   "nota": "",
+   "doi": "10.1097/GME.0000000000002974",
+   "url": ""
+  },
+  {
+   "id": "sabcs2026-gs2-4",
+   "pmid": "",
+   "organos": [
+    "mama"
+   ],
+   "temas": [
+    "axila",
+    "cirugia"
+   ],
+   "revision": "2026-12-30",
+   "imprescindible": false,
+   "orden": 22,
+   "relevancia": "media",
+   "fuente": "congreso",
+   "titular": "NEONOD2: micrometástasis tras neoadyuvancia sin linfadenectomía",
+   "cita": "Tinterri C, et al. SABCS 2026, comunicación GS2-4.",
+   "diseno": "Prospectivo no aleatorizado",
+   "n": "538 evaluables",
+   "dato": "Recidivas 8,6 % con micrometástasis y 4,6 % sin enfermedad residual",
+   "mensaje": "Datos favorables, aún con poco seguimiento.",
+   "ojo": "Congreso; mediana de 25 meses y grupos no comparables.",
+   "nota": "",
+   "doi": "",
+   "url": "https://ascopost.com/articles/2026/12-december/sabcs-2026-can-alnd-be-omitted-in-patients-with-breast-cancer-with-micrometastases-after-neoadjuvant-chemotherapy/"
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Novedades en mama y ginecológico</title>
+<meta name="description" content="Novedades semanales en cáncer de mama y ginecológico: diagnóstico, cirugía y adyuvancia.">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mama y Gine">
+<meta name="theme-color" content="#fbf7fa" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#17101a" media="(prefers-color-scheme:dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="icon" href="icono-192.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="lista">
+  <header>
+    <h1 id="titulo">Novedades</h1>
+    <p class="sec" id="estado">Cargando…</p>
+  </header>
+  <div id="filtros">
+    <input type="search" id="q" placeholder="Buscar título, autor o PMID" aria-label="Buscar" autocomplete="off" enterkeyhint="search">
+    <div class="tira" id="organos" role="group" aria-label="Órgano"></div>
+    <div class="fila">
+      <select id="tema" aria-label="Tema"><option value="">Todos los temas</option></select>
+      <button type="button" id="imp" aria-pressed="false">Imprescindibles</button>
+      <button type="button" id="nol" aria-pressed="false">Sin leer</button>
+    </div>
+  </div>
+  <aside id="instalar" hidden>
+    <p><b>Instálala en el iPhone.</b> En Safari, toca Compartir y elige «Añadir a pantalla de inicio».</p>
+    <button type="button" id="cerrar">Entendido</button>
+  </aside>
+  <main id="out"></main>
+</div>
+<main id="ficha" hidden tabindex="-1"></main>
+<main id="acerca" hidden>
+  <h1>Acerca de</h1>
+  <p>Una selección semanal de artículos sobre cáncer de mama y ginecológico, centrada en diagnóstico, cirugía y adyuvancia.</p>
+  <h2>Antes de aplicarlo</h2>
+  <p>Los resúmenes están redactados con ayuda de inteligencia artificial y pueden contener errores. La mayoría se basa en el resumen del artículo, no en el texto completo; cada ficha indica su fuente. No sustituyen la lectura del original ni el juicio clínico.</p>
+  <h2>Tus marcas</h2>
+  <p>Los artículos leídos y guardados se quedan solo en este iPhone. Si borras la app, se pierden.</p>
+  <h2>Sin conexión</h2>
+  <p>La app conserva la última versión descargada. Los enlaces a PubMed y a la revista sí necesitan internet.</p>
+  <p class="sec" id="version"></p>
+  <button type="button" id="refrescar">Buscar novedades ahora</button>
+  <p class="sec" id="resultado" role="status"></p>
+</main>
+<nav id="tabs" aria-label="Secciones">
+  <a href="#/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg>Novedades</a>
+  <a href="#/guardados"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg>Guardados</a>
+  <a href="#/acerca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.1"/></svg>Acerca de</a>
+</nav>
+<script src="app.js"></script>
+</body>
+</html>
