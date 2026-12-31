@@ -8,34 +8,30 @@
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mama y Gine">
-<meta name="theme-color" content="#fbf7fa" media="(prefers-color-scheme:light)">
-<meta name="theme-color" content="#17101a" media="(prefers-color-scheme:dark)">
+<meta name="theme-color" content="#f1f1f6" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#111116" media="(prefers-color-scheme:dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icono-180.png">
 <link rel="icon" href="icono-192.png">
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<div id="lista">
-  <header>
-    <h1 id="titulo">Novedades</h1>
-    <p class="sec" id="estado">Cargando…</p>
-  </header>
-  <div id="filtros">
-    <input type="search" id="q" placeholder="Buscar título, autor o PMID" aria-label="Buscar" autocomplete="off" enterkeyhint="search">
-    <div class="tira" id="organos" role="group" aria-label="Órgano"></div>
-    <div class="fila">
-      <select id="tema" aria-label="Tema"><option value="">Todos los temas</option></select>
-      <button type="button" id="imp" aria-pressed="false">Imprescindibles</button>
-      <button type="button" id="nol" aria-pressed="false">Sin leer</button>
-    </div>
+<main id="lista">
+  <button type="button" class="volver" id="atras" hidden>‹ Volver</button>
+  <header><h1 id="titulo">Novedades</h1><p class="sec" id="estado">Cargando…</p></header>
+  <div id="filtros" hidden>
+    <input type="search" id="q" placeholder="Título, autor, revista o PMID" aria-label="Buscar" autocomplete="off" enterkeyhint="search">
+    <select id="organo" aria-label="Órgano"><option value="">Órgano: todos</option></select>
+    <select id="tema" aria-label="Tema"><option value="">Tema: todos</option></select>
+    <button type="button" id="imp" aria-pressed="false">Imprescindibles</button>
+    <button type="button" id="nol" aria-pressed="false">Sin leer</button>
   </div>
   <aside id="instalar" hidden>
     <p><b>Instálala en el iPhone.</b> En Safari, toca Compartir y elige «Añadir a pantalla de inicio».</p>
     <button type="button" id="cerrar">Entendido</button>
   </aside>
-  <main id="out"></main>
-</div>
+  <div id="out"></div>
+</main>
 <main id="ficha" hidden tabindex="-1"></main>
 <main id="acerca" hidden>
   <h1>Acerca de</h1>
@@ -52,6 +48,7 @@
 </main>
 <nav id="tabs" aria-label="Secciones">
   <a href="#/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg>Novedades</a>
+  <a href="#/buscar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg>Buscar</a>
   <a href="#/guardados"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg>Guardados</a>
   <a href="#/acerca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.1"/></svg>Acerca de</a>
 </nav>

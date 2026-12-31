@@ -7,7 +7,9 @@ const fecha = s => { const [a, m, d] = s.slice(0, 10).split("-").map(Number); re
 const FUENTE = { abstract: "Resumen del artículo en PubMed", congreso: "Congreso o noticia; aún sin artículo completo", secundaria: "Fuente secundaria", "sin-abstract": "Sin resumen disponible" };
 const CLAVE = "mamaygine.marcas";
 
-let datos = null, marcas = {}, organo = "", scroll = 0, vistaPrevia = "";
+let datos = null, marcas = {}, actual = null, vistaPrevia = "";
+const scrolls = {};
+let avisar = false;
 try { marcas = JSON.parse(localStorage.getItem(CLAVE)) || {}; } catch { /* sin marcas */ }
 const marcar = (id, k, v) => {
   marcas[id] = { ...marcas[id], [k]: v };
@@ -16,59 +18,100 @@ const marcar = (id, k, v) => {
 const ruta = () => location.hash.replace(/^#\/?/, "");
 const pulsado = b => b.getAttribute("aria-pressed") === "true";
 
-function coincide(a, soloGuardados) {
-  const m = marcas[a.id] || {};
+const cuenta = (n, uno, varios) => n + " " + (n === 1 ? uno : varios);
+// Primera parte del dato, sin cortar dentro de un paréntesis.
+function principal(dato) {
+  let p = 0;
+  for (let i = 0; i < dato.length; i++) {
+    if (dato[i] === "(") p++; else if (dato[i] === ")") p--;
+    else if (!p && dato.startsWith("; ", i)) return dato.slice(0, i);
+  }
+  return dato;
+}
+function coincide(a) {
   const texto = norm([a.titular, a.mensaje, a.dato, a.ojo, a.cita, a.diseno, a.pmid, a.doi].join(" "));
-  return (!soloGuardados || m.guardado) && (!organo || a.organos.includes(organo)) &&
-    (!$("tema").value || a.temas.includes($("tema").value)) &&
-    (!pulsado($("imp")) || a.imprescindible) && (!pulsado($("nol")) || !m.leido) &&
+  return (!$("organo").value || a.organos.includes($("organo").value)) && (!$("tema").value || a.temas.includes($("tema").value)) &&
+    (!pulsado($("imp")) || a.imprescindible) && (!pulsado($("nol")) || !(marcas[a.id] || {}).leido) &&
     norm($("q").value).split(/\s+/).every(p => texto.includes(p));
 }
-function item(a) {
-  const m = marcas[a.id] || {}, x = el("a", "item" + (m.leido ? " leido" : ""));
-  x.href = "#/a/" + encodeURIComponent(a.id);
-  const s = el("div", "sup");
-  if (!m.leido) { const p = el("span", "punto"); p.setAttribute("role", "img"); p.setAttribute("aria-label", "Sin leer"); s.append(p); }
-  s.append(el("span", "", a.organos.map(o => datos.organos[o]).join(", ") + (a.fuente === "congreso" ? " · Congreso" : "") + (m.guardado ? " · Guardado" : "")));
-  x.append(s, el("h3", "", a.titular));
-  if (a.dato) x.append(el("p", "dato", a.dato));
+function item(a, organo) {
+  const m = marcas[a.id] || {}, x = el("a", "item" + (m.leido ? " leido" : "")), t = el("div");
+  x.href = "#/a/" + encodeURIComponent(a.id); x.dataset.o = organo || a.organos[0];
+  t.append(el("h3", "", a.titular));
+  if (a.dato) t.append(el("p", "", principal(a.dato)));
+  const pie = [a.organos.map(o => datos.organos[o]).join(", "), a.temas.includes("guia") && "Guía", a.fuente === "congreso" && "Congreso", m.leido ? "Leído" : "Sin leer", m.guardado && "Guardado"];
+  t.append(el("p", "pie", pie.filter(Boolean).join(" · ")));
+  x.append(el("i"), t);
   return x;
 }
+const caja = (l, organo) => { const c = el("div", "caja"); c.append(...l.map(a => item(a, organo))); return c; };
+const bloques = (l, organo) => [["Lo imprescindible", l.filter(a => a.imprescindible)], ["Otros de interés y guías", l.filter(a => !a.imprescindible)]]
+  .flatMap(([t, g]) => g.length ? [el("h2", "", t), caja(g, organo)] : []);
+function porRevision(l, organo) {
+  return datos.revisiones.flatMap(r => { const g = l.filter(a => a.revision === r.fecha); return g.length ? [el("h2", "", fecha(r.fecha)), caja(g, organo)] : []; });
+}
+function portada(out) {
+  const [r, ...antes] = datos.revisiones, g = el("div", "organos");
+  $("estado").textContent = "Revisión del " + fecha(r.fecha);
+  for (const [k, v] of Object.entries(datos.organos)) {
+    const l = datos.articulos.filter(a => a.organos.includes(k)), n = l.filter(a => !(marcas[a.id] || {}).leido).length;
+    if (!l.length) continue;
+    const x = el("a"); x.href = "#/o/" + k; x.dataset.o = k;
+    x.append(el("b", "", v), el("span", "", n ? n + " sin leer" : "Todo leído")); g.append(x);
+  }
+  out.append(g, ...bloques(datos.articulos.filter(a => a.revision === r.fecha)));
+  if (!antes.length) return;
+  const c = el("div", "caja");
+  for (const p of antes) {
+    const x = el("a", "enlace"); x.href = "#/r/" + p.fecha;
+    x.append(el("span", "", fecha(p.fecha)), el("span", "sec", cuenta(datos.articulos.filter(a => a.revision === p.fecha).length, "artículo", "artículos"))); c.append(x);
+  }
+  out.append(el("h2", "", "Revisiones anteriores"), c);
+}
 function pintarLista() {
-  const guardados = ruta() === "guardados", out = $("out");
-  $("titulo").textContent = guardados ? "Guardados" : "Novedades";
+  const r = ruta(), out = $("out"), [tipo, clave] = r.split("/");
+  $("filtros").hidden = r !== "buscar"; $("atras").hidden = !clave;
+  $("instalar").hidden = !avisar || r !== "";
+  $("titulo").textContent = { buscar: "Buscar", guardados: "Guardados" }[r] || "Novedades";
   out.textContent = "";
   if (!datos) return;
-  const li = datos.articulos.filter(a => coincide(a, guardados));
-  $("estado").textContent = `Mama y ginecológico · ${li.length} ${li.length === 1 ? "artículo" : "artículos"}`;
-  if (!li.length) {
-    const nada = guardados && !Object.values(marcas).some(m => m.guardado);
-    out.append(el("p", "sec", nada ? "Todavía no has guardado nada. Abre un artículo y toca Guardar." : "Ningún artículo coincide con la búsqueda y los filtros."));
-  }
-  for (const r of datos.revisiones) {
-    const g = li.filter(a => a.revision === r.fecha);
-    if (!g.length) continue;
-    out.append(el("h2", "", fecha(r.fecha)));
-    if (r.ventana) out.append(el("p", "sec", "Artículos del " + r.ventana));
-    for (const [t, l] of [["Lo imprescindible", g.filter(a => a.imprescindible)], ["Otros de interés y guías", g.filter(a => !a.imprescindible)]])
-      if (l.length) out.append(el("p", "grupo", t), ...l.map(item));
-  }
+  const pon = (l, nodos, vacio) => {
+    $("estado").textContent = cuenta(l.length, "artículo", "artículos");
+    out.append(...(l.length ? nodos : [el("p", "vacio", vacio)]));
+  };
+  if (tipo === "o" && datos.organos[clave]) {
+    const l = datos.articulos.filter(a => a.organos.includes(clave));
+    $("titulo").textContent = datos.organos[clave]; pon(l, porRevision(l, clave), "Todavía no hay artículos.");
+  } else if (tipo === "r" && datos.revisiones.some(x => x.fecha === clave)) {
+    const l = datos.articulos.filter(a => a.revision === clave);
+    $("titulo").textContent = fecha(clave); pon(l, bloques(l), "Esta revisión no tiene artículos.");
+  } else if (r === "buscar") {
+    const l = datos.articulos.filter(coincide); pon(l, porRevision(l, $("organo").value), "Ningún artículo coincide. Prueba con menos filtros.");
+  } else if (r === "guardados") {
+    const l = datos.articulos.filter(a => (marcas[a.id] || {}).guardado); pon(l, porRevision(l), "Todavía no has guardado nada. Abre un artículo y toca Guardar.");
+  } else { $("atras").hidden = true; portada(out); }
 }
 function pintarFicha(id) {
   const f = $("ficha"), a = datos.articulos.find(x => x.id === id);
   f.textContent = "";
   const v = el("button", "volver", "‹ Volver"); v.type = "button";
-  v.onclick = () => { location.hash = vistaPrevia ? "#/" + vistaPrevia : "#/"; };
-  f.append(v);
-  if (!a) { f.append(el("p", "", "Este artículo no está en la versión descargada. Conéctate a internet y vuelve a abrirlo.")); return; }
-  f.append(el("p", "sec", [...a.organos.map(o => datos.organos[o]), ...a.temas.map(t => datos.temas[t])].join(" · ")), el("h1", "", a.titular));
-  if (a.mensaje) f.append(el("p", "", a.mensaje));
-  const caja = (c, t, x) => { if (x) { const d = el("div", c); d.append(el("b", "", t), x); f.append(d); } };
-  caja("clave", "Dato clave", a.dato); caja("ojo", "Ojo", a.ojo);
+  v.onclick = () => { location.hash = "#/" + vistaPrevia; };
+  if (!a) { f.append(v, el("p", "vacio", "Este artículo no está en la versión descargada. Conéctate a internet y vuelve a abrirlo.")); return; }
+  const [t, o] = vistaPrevia.split("/"), cab = el("header", "cab");
+  cab.dataset.o = t === "o" && a.organos.includes(o) ? o : a.organos[0];
+  cab.append(v, el("p", "", [...a.organos.map(x => datos.organos[x]), ...a.temas.map(x => datos.temas[x])].join(" · ")), el("h1", "", a.titular));
+  f.append(cab);
+  const bloque = (c, t, ...x) => { const d = el("section", "bloque " + c); d.append(el("h2", "", t), ...x); f.append(d); };
+  if (a.dato) {
+    const m = /^(.*?\d.*?)(; | (?=\())(.*)$/.exec(a.dato), resto = m && m[3];
+    bloque("clave", "Dato clave", el("p", "cifra", m ? m[1] : a.dato), ...(resto ? [el("p", "", resto[0].toUpperCase() + resto.slice(1))] : []));
+  }
+  if (a.mensaje) bloque("", "Mensaje", el("p", "", a.mensaje));
+  if (a.ojo) bloque("ojo", "Ojo", el("p", "", a.ojo));
   const dl = el("dl");
   for (const [k, x] of [["Diseño", a.diseno], ["Muestra", a.n], ["Nota", a.nota], ["Relevancia", datos.relevancia[a.relevancia]], ["Referencia", a.cita], ["PMID", a.pmid], ["DOI", a.doi], ["Fuente del resumen", FUENTE[a.fuente]]])
     if (x) dl.append(el("dt", "", k), el("dd", "", x));
-  f.append(dl);
+  bloque("", "El estudio", dl);
   const enlaces = el("div", "acc"), url = a.doi ? "https://doi.org/" + encodeURI(a.doi) : a.pmid ? "https://pubmed.ncbi.nlm.nih.gov/" + a.pmid + "/" : a.url;
   const enlace = (u, t, c) => { const x = el("a", "b " + c, t); x.href = u; x.target = "_blank"; x.rel = "noopener"; enlaces.append(x); };
   if (a.doi) enlace(url, "Abrir artículo", "p");
@@ -92,15 +135,16 @@ function pintarFicha(id) {
 }
 function navegar() {
   const r = ruta(), ficha = r.startsWith("a/"), acerca = r === "acerca";
-  if (!$("lista").hidden) scroll = window.scrollY;
-  const mismaLista = !ficha && !acerca && r === vistaPrevia;
+  if (actual !== null) scrolls[actual] = window.scrollY;
+  const volviendo = actual !== null && (actual.startsWith("a/") || actual === r);
+  actual = r;
   $("lista").hidden = ficha || acerca; $("ficha").hidden = !ficha; $("acerca").hidden = !acerca;
-  if (ficha) {
-    if (datos) pintarFicha(decodeURIComponent(r.slice(2)));
-    window.scrollTo(0, 0); $("ficha").focus({ preventScroll: true });
-  } else if (acerca) window.scrollTo(0, 0);
-  else { vistaPrevia = r; pintarLista(); window.scrollTo(0, mismaLista ? scroll : 0); }
-  const activa = acerca ? "#/acerca" : (ficha ? vistaPrevia : r) === "guardados" ? "#/guardados" : "#/";
+  if (ficha) { if (datos) pintarFicha(decodeURIComponent(r.slice(2))); $("ficha").focus({ preventScroll: true }); }
+  else if (!acerca) { vistaPrevia = r; pintarLista(); }
+  // Al volver a una lista, recupera la posición; en el resto, empieza arriba.
+  const portadaDesdeSeccion = r === "" && !ficha;
+  window.scrollTo(0, !ficha && !acerca && (volviendo || portadaDesdeSeccion) ? scrolls[r] || 0 : 0);
+  const base = ficha ? vistaPrevia : r, activa = "#/" + (["buscar", "guardados", "acerca"].includes(base) ? base : "");
   document.querySelectorAll("#tabs a").forEach(a => a.getAttribute("href") === activa ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
 }
 function recibir(d) {
@@ -108,14 +152,10 @@ function recibir(d) {
   // Evita que el signo % quede solo al principio de una línea.
   for (const a of d.articulos) for (const k of ["titular", "dato", "mensaje", "ojo"]) a[k] = a[k].replace(/ %/g, "\u00a0%");
   datos = d;
-  const t = $("tema"), elegido = t.value; t.length = 1;
-  Object.entries(d.temas).forEach(([k, v]) => t.append(new Option(v, k))); t.value = elegido;
-  $("organos").textContent = "";
-  [["", "Todo"], ...Object.entries(d.organos)].forEach(([k, v]) => {
-    const b = el("button", "", v); b.type = "button"; b.setAttribute("aria-pressed", k === organo);
-    b.onclick = () => { organo = k; [...$("organos").children].forEach(o => o.setAttribute("aria-pressed", o === b)); pintarLista(); };
-    $("organos").append(b);
-  });
+  for (const [id, op] of [["tema", d.temas], ["organo", d.organos]]) {
+    const s = $(id), v = s.value; s.length = 1;
+    Object.entries(op).forEach(([k, t]) => s.append(new Option(t, k))); s.value = v;
+  }
   $("version").textContent = "Datos del " + fecha(d.generado) + ". " + d.articulos.length + " artículos.";
 }
 // El service worker sirve la copia guardada si no hay red (cabecera X-Copia).
@@ -138,18 +178,21 @@ const refrescar = async () => {
   }
 };
 $("refrescar").onclick = async () => { $("resultado").textContent = "Buscando…"; $("resultado").textContent = await refrescar(); };
-$("q").oninput = pintarLista; $("tema").onchange = pintarLista;
+$("q").oninput = pintarLista; $("tema").onchange = $("organo").onchange = pintarLista;
+$("atras").onclick = () => { location.hash = "#/"; };
 for (const i of ["imp", "nol"]) $(i).onclick = () => { $(i).setAttribute("aria-pressed", !pulsado($(i))); pintarLista(); };
 addEventListener("hashchange", navegar);
 // Al volver a la app tras más de una hora, busca novedades.
 document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - ultima > 36e5) refrescar(); });
 const instalada = navigator.standalone || matchMedia("(display-mode: standalone)").matches;
 let oculto = false; try { oculto = !!localStorage.getItem("mamaygine.aviso"); } catch { /* nada */ }
-$("instalar").hidden = instalada || oculto || !/iPhone|iPad|Macintosh/.test(navigator.userAgent);
-$("cerrar").onclick = () => { $("instalar").hidden = true; try { localStorage.setItem("mamaygine.aviso", "1"); } catch { /* nada */ } };
+avisar = !instalada && !oculto && /iPhone|iPad|Macintosh/.test(navigator.userAgent);
+$("cerrar").onclick = () => { avisar = false; $("instalar").hidden = true; try { localStorage.setItem("mamaygine.aviso", "1"); } catch { /* nada */ } };
 history.scrollRestoration = "manual";
 navegar();
 (async () => {
+  // Cuando se instala una versión nueva de la app, recarga para mostrarla.
+  if (navigator.serviceWorker && navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener("controllerchange", () => location.reload(), { once: true });
   if ("serviceWorker" in navigator) try { await navigator.serviceWorker.register("sw.js"); } catch { /* funciona sin copia local */ }
   await refrescar();
 })();
