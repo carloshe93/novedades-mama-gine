@@ -10,6 +10,19 @@ const CLAVE = "mamaygine.marcas";
 let datos = null, marcas = {}, actual = null, vistaPrevia = "";
 const scrolls = {};
 let avisar = false;
+// Artículos que han entrado desde la última vez que se cerró el aviso.
+const CONOCIDOS = "mamaygine.conocidos";
+let nuevos = new Set(), pendiente = false;
+function buscarNuevos() {
+  let c; try { c = JSON.parse(localStorage.getItem(CONOCIDOS)); } catch { return; }
+  if (!Array.isArray(c)) return enterado(); // primera vez: nada que anunciar
+  nuevos = new Set(datos.articulos.map(a => a.id).filter(id => !c.includes(id)));
+  pendiente = nuevos.size > 0;
+}
+function enterado() {
+  pendiente = false;
+  try { localStorage.setItem(CONOCIDOS, JSON.stringify(datos.articulos.map(a => a.id))); } catch { /* sin aviso */ }
+}
 try { marcas = JSON.parse(localStorage.getItem(CLAVE)) || {}; } catch { /* sin marcas */ }
 const marcar = (id, k, v) => {
   marcas[id] = { ...marcas[id], [k]: v };
@@ -39,7 +52,7 @@ function item(a, organo) {
   x.href = "#/a/" + encodeURIComponent(a.id); x.dataset.o = organo || a.organos[0];
   t.append(el("h3", "", a.titular));
   if (a.dato) t.append(el("p", "", principal(a.dato)));
-  const pie = [a.organos.map(o => datos.organos[o]).join(", "), a.temas.includes("guia") && "Guía", a.fuente === "congreso" && "Congreso", m.leido ? "Leído" : "Sin leer", m.guardado && "Guardado"];
+  const pie = [nuevos.has(a.id) && !m.leido && "Nuevo", a.organos.map(o => datos.organos[o]).join(", "), a.temas.includes("guia") && "Guía", a.fuente === "congreso" && "Congreso", m.leido ? "Leído" : !nuevos.has(a.id) && "Sin leer", m.guardado && "Guardado"];
   t.append(el("p", "pie", pie.filter(Boolean).join(" · ")));
   x.append(el("i"), t);
   return x;
@@ -70,9 +83,15 @@ function portada(out) {
 }
 function pintarLista() {
   const r = ruta(), out = $("out"), [tipo, clave] = r.split("/");
-  $("filtros").hidden = r !== "buscar"; $("atras").hidden = !clave;
+  $("filtros").hidden = r !== "buscar"; $("atras").hidden = !clave && r !== "nuevos";
+  $("aviso").hidden = !pendiente || r !== "";
+  if (pendiente) {
+    const imp = datos.articulos.filter(a => nuevos.has(a.id) && a.imprescindible).length;
+    $("avisoTitulo").textContent = cuenta(nuevos.size, "artículo nuevo", "artículos nuevos");
+    $("avisoTexto").textContent = imp ? cuenta(imp, "es imprescindible.", "son imprescindibles.") : "Desde tu última visita.";
+  }
   $("instalar").hidden = !avisar || r !== "";
-  $("titulo").textContent = { buscar: "Buscar", guardados: "Guardados" }[r] || "Novedades";
+  $("titulo").textContent = { buscar: "Buscar", guardados: "Guardados", nuevos: "Lo nuevo" }[r] || "Novedades";
   out.textContent = "";
   if (!datos) return;
   const pon = (l, nodos, vacio) => {
@@ -89,6 +108,8 @@ function pintarLista() {
     const l = datos.articulos.filter(coincide); pon(l, porRevision(l, $("organo").value), "Ningún artículo coincide. Prueba con menos filtros.");
   } else if (r === "guardados") {
     const l = datos.articulos.filter(a => (marcas[a.id] || {}).guardado); pon(l, porRevision(l), "Todavía no has guardado nada. Abre un artículo y toca Guardar.");
+  } else if (r === "nuevos") {
+    const l = datos.articulos.filter(a => nuevos.has(a.id)); pon(l, porRevision(l), "No hay artículos nuevos desde tu última visita.");
   } else { $("atras").hidden = true; portada(out); }
 }
 function pintarFicha(id) {
@@ -163,7 +184,7 @@ async function cargar() {
   const r = await fetch("novedades.json", { cache: "no-cache" });
   if (!r.ok) throw new Error(r.status);
   const d = await r.json();
-  if (!datos || d.generado !== datos.generado) { recibir(d); navegar(); }
+  if (!datos || d.generado !== datos.generado) { recibir(d); buscarNuevos(); navegar(); }
   return !r.headers.get("X-Copia");
 }
 let ultima = 0;
@@ -179,6 +200,8 @@ const refrescar = async () => {
 };
 $("refrescar").onclick = async () => { $("resultado").textContent = "Buscando…"; $("resultado").textContent = await refrescar(); };
 $("q").oninput = pintarLista; $("tema").onchange = $("organo").onchange = pintarLista;
+$("verNuevos").onclick = () => { enterado(); location.hash = "#/nuevos"; };
+$("enterado").onclick = () => { enterado(); pintarLista(); };
 $("atras").onclick = () => { location.hash = "#/"; };
 for (const i of ["imp", "nol"]) $(i).onclick = () => { $(i).setAttribute("aria-pressed", !pulsado($(i))); pintarLista(); };
 addEventListener("hashchange", navegar);
