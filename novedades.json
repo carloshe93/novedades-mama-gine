@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generado": "2026-12-30T21:49:43Z",
+ "generado": "2027-01-01T14:44:27Z",
  "organos": {
   "mama": "Mama",
   "endometrio": "Endometrio",
@@ -22,10 +22,659 @@
   "media": "Media",
   "baja": "Baja"
  },
+ "practica": {
+  "cambia": "La cambia",
+  "refuerza": "La refuerza",
+  "todavia-no": "Todavía no"
+ },
  "revisiones": [
   {
    "fecha": "2026-12-30",
    "ventana": "16–30 dic 2026"
+  }
+ ],
+ "resumenes": [
+  {
+   "id": "axila-mama",
+   "titulo": "Axila en cáncer de mama",
+   "organo": "mama",
+   "orden": 1,
+   "actualizado": "2027-01-01",
+   "cambio": "Primera versión.",
+   "enBreve": "Cada vez se opera menos la axila. El centinela puede omitirse en mujeres de bajo riesgo bien seleccionadas y la linfadenectomía no es necesaria en la mayoría con 1–2 centinelas positivos, pero no tratar la axila en absoluto no ha demostrado ser equivalente.",
+   "puntos": [
+    {
+     "titulo": "Omitir el centinela",
+     "texto": "Dos ensayos muestran que no hacerlo es no inferior en tumores pequeños con ecografía axilar negativa: libre de enfermedad a distancia a 5 años 98,0 % vs 97,7 % en SOUND, y libre de enfermedad invasiva 91,9 % vs 91,7 % en INSEMA. ASCO admite omitirlo en posmenopáusicas de ≥50 años, con tumor ≤2 cm, grado 1–2, RH positivo, HER2 negativo, ecografía negativa y cirugía conservadora con radioterapia. La guía ESMO de 2026 va en la misma línea.",
+     "refs": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "titulo": "Qué se pierde al omitirlo",
+     "texto": "En el registro sueco, entre las que cumplen criterios ASCO solo el 0,5 % tenía ≥4 ganglios, y ninguna de las 2.499 con tumor menor de 8 mm. Un 4,9 % tenía de 1 a 3.",
+     "refs": [
+      5
+     ]
+    },
+    {
+     "titulo": "1–2 centinelas con macrometástasis",
+     "texto": "No hace falta linfadenectomía si se da radioterapia: supervivencia global a 10 años 86,3 % vs 83,6 % en Z0011, y libre de recidiva a 5 años 89,7 % vs 88,7 % en SENOMAC, donde cerca del 90 % recibió radioterapia ganglionar. ASCO acepta omitirla también tras mastectomía si se irradian la pared y los ganglios.",
+     "refs": [
+      6,
+      7,
+      3
+     ]
+    },
+    {
+     "titulo": "Radioterapia en lugar de cirugía",
+     "texto": "En AMAROS la recidiva axilar a 10 años fue del 1,82 % con radioterapia y del 0,93 % con linfadenectomía, con la mitad de linfedema (11,9 % vs 24,5 %).",
+     "refs": [
+      8
+     ]
+    },
+    {
+     "titulo": "No tratar la axila",
+     "texto": "POSNOC no alcanzó la no inferioridad por protocolo (recidiva axilar 1,7 % vs 0,6 %), aunque sí por intención de tratar. El exceso se vio sobre todo tras mastectomía, sin interacción significativa. A cambio, unas 9 mujeres menos de cada 100 con linfedema.",
+     "refs": [
+      9
+     ]
+    },
+    {
+     "titulo": "Tras neoadyuvancia",
+     "texto": "Las pacientes que pasan de cN+ a cN0 pueden estadificarse con centinela o disección dirigida; con macrometástasis residual, la linfadenectomía sigue siendo lo habitual. Omitirla con micrometástasis (NEONOD2) o con carga inicial alta solo se apoya en datos no aleatorizados.",
+     "refs": [
+      4,
+      10,
+      11
+     ]
+    }
+   ],
+   "incertidumbre": [
+    "Si POSNOC cambiará algo tras cirugía conservadora, cuando se publique el artículo completo.",
+    "Qué hacer con las micrometástasis residuales tras neoadyuvancia.",
+    "Cómo decidir CDK4/6 y radioterapia ganglionar si no se conoce el estado del ganglio."
+   ],
+   "referencias": [
+    {
+     "cita": "Gentilini OD, et al. SOUND. JAMA Oncol. 2023;9(11):1557-1564.",
+     "pmid": "37733364",
+     "doi": "10.1001/jamaoncol.2023.3759",
+     "url": "",
+     "base": "abstract",
+     "nota": ""
+    },
+    {
+     "cita": "Reimer T, et al. INSEMA. N Engl J Med. 2025;392(11):1051-1064.",
+     "pmid": "39665649",
+     "doi": "10.1056/NEJMoa2412063",
+     "url": "",
+     "base": "abstract",
+     "nota": ""
+    },
+    {
+     "cita": "Park KU, et al. Guía ASCO de ganglio centinela. J Clin Oncol. 2025;43(14):1720-1741.",
+     "pmid": "40209128",
+     "doi": "10.1200/JCO-25-00099",
+     "url": "",
+     "base": "abstract",
+     "nota": ""
+    },
+    {
+     "cita": "Trapani D, et al. Guía ESMO de cáncer de mama precoz. Ann Oncol. 2027;38(1):9-26.",
+     "pmid": "43085660",
+     "doi": "10.1016/j.annonc.2026.11.003",
+     "url": "https://oncodaily.com/breast-oncology/esmo-2026-early-breast-cancer",
+     "base": "secundaria",
+     "nota": "Recomendaciones leídas en el resumen de OncoDaily; el texto original no estaba accesible."
+    },
+    {
+     "cita": "Rejmer C, et al. BJS Open. 2026;10(6).",
+     "pmid": "43209828",
+     "doi": "10.1093/bjsopen/zrag169",
+     "url": "",
+     "base": "texto",
+     "nota": ""
+    },
+    {
+     "cita": "Giuliano AE, et al. ACOSOG Z0011. JAMA. 2017;318(10):918-926.",
+     "pmid": "28898379",
+     "doi": "10.1001/jama.2017.11470",
+     "url": "",
+     "base": "abstract",
+     "nota": ""
+    },
+    {
+     "cita": "de Boniface J, et al. SENOMAC. N Engl J Med. 2024;390(13):1163-1175.",
+     "pmid": "38598571",
+     "doi": "10.1056/NEJMoa2313487",
+     "url": "",
+     "base": "abstract",
+     "nota": ""
+    },
+    {
+     "cita": "Bartels SAL, et al. AMAROS a 10 años. J Clin Oncol. 2023;41(12):2159-2165.",
+     "pmid": "36383926",
+     "doi": "10.1200/JCO.22.01565",
+     "url": "",
+     "base": "abstract",
+     "nota": ""
+    },
+    {
+     "cita": "Goyal A, et al. POSNOC. SABCS 2026, GS2-5.",
+     "pmid": "",
+     "doi": "",
+     "url": "https://www.cancernetwork.com/view/omitting-axillary-treatment-reduces-lymphedema-but-misses-non-inferiority-margin-in-breast-cancer",
+     "base": "congreso",
+     "nota": ""
+    },
+    {
+     "cita": "Tinterri C, et al. NEONOD2. SABCS 2026, GS2-4.",
+     "pmid": "",
+     "doi": "",
+     "url": "https://ascopost.com/articles/2026/12-december/sabcs-2026-can-alnd-be-omitted-in-patients-with-breast-cancer-with-micrometastases-after-neoadjuvant-chemotherapy/",
+     "base": "congreso",
+     "nota": ""
+    },
+    {
+     "cita": "Mokbel K, et al. Am J Surg. 2026;265:117459.",
+     "pmid": "43253707",
+     "doi": "10.1016/j.amjsurg.2026.117459",
+     "url": "",
+     "base": "abstract",
+     "nota": ""
+    }
+   ],
+   "articulos": [
+    "sabcs2026-gs2-5",
+    "43209828",
+    "43231472",
+    "43253707",
+    "sabcs2026-gs2-4"
+   ]
+  },
+  {
+   "id": "omitir-cirugia-mama",
+   "titulo": "Omitir la cirugía tras la neoadyuvancia",
+   "organo": "mama",
+   "orden": 2,
+   "actualizado": "2027-01-01",
+   "cambio": "Primera versión.",
+   "enBreve": "En HER2 positivo con respuesta completa, los primeros ensayos de un solo brazo dan resultados muy buenos a corto plazo. Ninguno compara con operar, así que la cirugía sigue siendo el estándar.",
+   "puntos": [
+    {
+     "titulo": "Lo que muestran los ensayos",
+     "texto": "AMATERAS-BC (195 mujeres, HER2 positivo cT1–2 N0): libre de metástasis a distancia a 3 años 98,5 % y recidiva locorregional 1,5 %. En el ensayo estadounidense de Kuerer (HER2 positivo o triple negativo), ninguna de las 31 pacientes sin cirugía de la mama había recidivado con una mediana de 55,4 meses.",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "titulo": "Cómo se confirmó la respuesta",
+     "texto": "Es la gran diferencia. Kuerer exigía biopsia asistida por vacío de 9G con al menos 12 cilindros. AMATERAS-BC usó exploración, resonancia y ecografía, con biopsia obligatoria solo si había receptores hormonales. Las 5 recidivas locorregionales de AMATERAS-BC tenían biopsia previa negativa.",
+     "refs": [
+      2,
+      1
+     ]
+    },
+    {
+     "titulo": "La imagen falla en los dos sentidos",
+     "texto": "En el mismo ensayo japonés, el 22,2 % de las operadas por no alcanzar la respuesta clínica completa tenía ypT0 en la pieza.",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "titulo": "Quién responde mejor",
+     "texto": "La respuesta clínica completa fue más frecuente con HER2 3+ (OR 2,19; 1,01–4,74) y grado 3, y menos con RE ≥10 % (OR 0,41; 0,20–0,81).",
+     "refs": [
+      3
+     ]
+    }
+   ],
+   "incertidumbre": [
+    "No hay comparación aleatorizada con cirugía en las fuentes revisadas.",
+    "Qué tasa de recidiva local es aceptable a 10 años.",
+    "Cómo decidir el tratamiento posterior sin saber si la respuesta patológica fue completa."
+   ],
+   "referencias": [
+    {
+     "cita": "Shigematsu H, et al. AMATERAS-BC. J Clin Oncol. 2026.",
+     "pmid": "43164535",
+     "doi": "10.1200/JCO-26-02543",
+     "url": "",
+     "base": "abstract",
+     "nota": "Los detalles sobre recidivas y biopsia proceden de noticias."
+    },
+    {
+     "cita": "Kuerer HM, et al. JAMA Oncol. 2025;11(5):529-534.",
+     "pmid": "40152443",
+     "doi": "10.1001/jamaoncol.2025.0207",
+     "url": "",
+     "base": "abstract",
+     "nota": ""
+    },
+    {
+     "cita": "Shigematsu H, et al. Respuesta clínica en JCOG1806. Int J Clin Oncol. 2026;31(3):528-536.",
+     "pmid": "41572060",
+     "doi": "10.1007/s10147-026-02967-7",
+     "url": "",
+     "base": "abstract",
+     "nota": ""
+    }
+   ],
+   "articulos": [
+    "43164535"
+   ]
+  },
+  {
+   "id": "adyuvancia-hormonal-mama",
+   "titulo": "Adyuvancia hormonal y CDK4/6",
+   "organo": "mama",
+   "orden": 3,
+   "actualizado": "2027-01-01",
+   "cambio": "Primera versión.",
+   "enBreve": "Dos inhibidores de CDK4/6 han mostrado beneficio en supervivencia global en RH positivo y HER2 negativo de mayor riesgo. El primer degradador oral del receptor ha superado a la hormonoterapia estándar, pero aún no estaba autorizado en la Unión Europea a finales de noviembre de 2026.",
+   "puntos": [
+    {
+     "titulo": "Abemaciclib, 2 años",
+     "texto": "En monarchE (ganglios positivos y alto riesgo): supervivencia global a 7 años 86,8 % vs 85,0 %; HR 0,842 (0,722–0,981). Libre de enfermedad invasiva 77,4 % vs 70,9 %.",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "titulo": "Ribociclib, 3 años",
+     "texto": "En NATALEE (estadio II–III, incluidos N0 con factores de riesgo): a 6 años, 2,1 puntos más de supervivencia global (HR 0,809; 0,661–0,989) y 5,3 más libre de enfermedad invasiva. El análisis de supervivencia global es descriptivo, con p nominal.",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "titulo": "Qué dice la guía",
+     "texto": "ESMO 2026 recomienda abemaciclib y ribociclib en las poblaciones de sus ensayos [I, A].",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "titulo": "Giredestrant",
+     "texto": "En lidERA, menos recidiva invasiva o muerte que con hormonoterapia estándar: HR 0,70 (0,57–0,87) con 32,3 meses. ESMO lo contempla en alto riesgo seleccionado [I, B]. La FDA lo aprobó en noviembre de 2026; la Unión Europea, no en esa fecha.",
+     "refs": [
+      4,
+      3,
+      5
+     ]
+    },
+    {
+     "titulo": "Con radioterapia",
+     "texto": "Simultanear CDK4/6 y radioterapia aumentó la neutropenia grave (22,7 % vs 0 %) en una serie de 94 pacientes. No hay datos sólidos sobre el mejor momento.",
+     "refs": [
+      6
+     ]
+    }
+   ],
+   "incertidumbre": [
+    "No hay comparación directa entre abemaciclib y ribociclib.",
+    "No se sabe si giredestrant aporta algo junto a un inhibidor de CDK4/6.",
+    "La supervivencia global de lidERA está inmadura."
+   ],
+   "referencias": [
+    {
+     "cita": "Johnston S, et al. monarchE, supervivencia global. Ann Oncol. 2026;37(2):155-165.",
+     "pmid": "41110697",
+     "doi": "10.1016/j.annonc.2025.10.005",
+     "url": "",
+     "base": "abstract",
+     "nota": ""
+    },
+    {
+     "cita": "Slamon DJ, et al. NATALEE a 6 años. Ann Oncol. 2026.",
+     "pmid": "42918423",
+     "doi": "10.1016/j.annonc.2026.10.1288",
+     "url": "",
+     "base": "abstract",
+     "nota": ""
+    },
+    {
+     "cita": "Trapani D, et al. Guía ESMO de cáncer de mama precoz. Ann Oncol. 2027;38(1):9-26.",
+     "pmid": "43085660",
+     "doi": "10.1016/j.annonc.2026.11.003",
+     "url": "https://oncodaily.com/breast-oncology/esmo-2026-early-breast-cancer",
+     "base": "secundaria",
+     "nota": "Recomendaciones leídas en el resumen de OncoDaily; el texto original no estaba accesible."
+    },
+    {
+     "cita": "Geyer CE Jr, et al. lidERA. N Engl J Med. 2026;395(23):2293-2305.",
+     "pmid": "43111415",
+     "doi": "10.1056/NEJMoa2608669",
+     "url": "",
+     "base": "abstract",
+     "nota": ""
+    },
+    {
+     "cita": "Europe Pharma Today, 27 de noviembre de 2026: autorización de giredestrant.",
+     "pmid": "",
+     "doi": "",
+     "url": "https://europepharmatoday.com/news/roche-wilserdly-giredestrant-fda-adjuvant-november-2026",
+     "base": "secundaria",
+     "nota": ""
+    },
+    {
+     "cita": "Song Y, et al. Breast. 2026;91:104987.",
+     "pmid": "43250654",
+     "doi": "10.1016/j.breast.2026.104987",
+     "url": "",
+     "base": "abstract",
+     "nota": ""
+    }
+   ],
+   "articulos": [
+    "43111415",
+    "43250654"
+   ]
+  },
+  {
+   "id": "centinela-endometrio",
+   "titulo": "Ganglio centinela en endometrio",
+   "organo": "endometrio",
+   "orden": 4,
+   "actualizado": "2027-01-01",
+   "cambio": "Primera versión.",
+   "enBreve": "El centinela con verde de indocianina es el método recomendado para estadificar la enfermedad aparentemente limitada al útero. Si un lado no mapea, en riesgo intermedio-alto o alto hay que completar ese lado.",
+   "puntos": [
+    {
+     "titulo": "Precisión",
+     "texto": "Sensibilidad del 97,2 % (85,0–100) y valor predictivo negativo del 99,6 % en FIRES. En SENTOR, con tumores de grado intermedio y alto, sensibilidad del 96 % (81–100) y detección bilateral del 77,6 %.",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "titulo": "Qué recomienda la guía",
+     "texto": "ESGO-ESTRO-ESP 2025 recomienda el centinela en toda enfermedad presuntamente limitada al útero [A], con verde de indocianina en el cérvix y ultraestadificación.",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "titulo": "Si falla el mapeo",
+     "texto": "Linfadenectomía sistemática del lado que no mapea en riesgo intermedio-alto o alto; puede considerarse en riesgo intermedio. En una serie, el 26,1 % de las pacientes con ganglios positivos solo los tenía en posición atípica, así que muestrear las zonas típicas no es un buen sustituto.",
+     "refs": [
+      3,
+      4
+     ]
+    },
+    {
+     "titulo": "¿Sirve la clase molecular para evitarlo?",
+     "texto": "Por ahora no. En FRANCOGYN hubo centinelas afectados en todas las clases, del 3,2 % en NSMP al 12,9 % en MMRd, con pocos casos en cada una.",
+     "refs": [
+      5
+     ]
+    }
+   ],
+   "incertidumbre": [
+    "Los estudios citados miden precisión diagnóstica, no supervivencia frente a linfadenectomía.",
+    "En riesgo bajo la afectación es muy rara (0 de 87 en FRANCOGYN): el beneficio absoluto es pequeño.",
+    "El significado de las células tumorales aisladas no se ha revisado en este resumen."
+   ],
+   "referencias": [
+    {
+     "cita": "Rossi EC, et al. FIRES. Lancet Oncol. 2017;18(3):384-392.",
+     "pmid": "28159465",
+     "doi": "10.1016/S1470-2045(17)30068-2",
+     "url": "",
+     "base": "abstract",
+     "nota": ""
+    },
+    {
+     "cita": "Cusimano MC, et al. SENTOR. JAMA Surg. 2021;156(2):157-164.",
+     "pmid": "33175109",
+     "doi": "10.1001/jamasurg.2020.5060",
+     "url": "",
+     "base": "abstract",
+     "nota": ""
+    },
+    {
+     "cita": "Concin N, et al. Guía ESGO-ESTRO-ESP de endometrio 2025. Lancet Oncol. 2025;26(8):e423-e435.",
+     "pmid": "40744042",
+     "doi": "10.1016/S1470-2045(25)00167-6",
+     "url": "https://www.esgo.org/media/2026/02/PocketGuidelinesA5_EndometrialCarcinoma.pdf",
+     "base": "secundaria",
+     "nota": "Recomendaciones leídas en la guía de bolsillo de ESGO. El artículo tiene dos correcciones (octubre de 2025 y noviembre de 2026) que no hemos podido abrir."
+    },
+    {
+     "cita": "Nowosielski K, et al. Surg Oncol. 2026;70:102634.",
+     "pmid": "43243710",
+     "doi": "10.1016/j.suronc.2026.102634",
+     "url": "",
+     "base": "abstract",
+     "nota": ""
+    },
+    {
+     "cita": "Adama B, et al. FRANCOGYN. J Gynecol Obstet Hum Reprod. 2026:103364.",
+     "pmid": "43250815",
+     "doi": "10.1016/j.jogoh.2026.103364",
+     "url": "",
+     "base": "abstract",
+     "nota": ""
+    }
+   ],
+   "articulos": [
+    "43250815",
+    "43243710"
+   ]
+  },
+  {
+   "id": "molecular-endometrio",
+   "titulo": "Clasificación molecular y adyuvancia en endometrio",
+   "organo": "endometrio",
+   "orden": 5,
+   "actualizado": "2027-01-01",
+   "cambio": "Primera versión.",
+   "enBreve": "La clase molecular ya decide parte de la adyuvancia: permite evitarla en POLEmut inicial y refuerza la quimiorradioterapia en p53 anormal. Hay que pedirla en todos los carcinomas.",
+   "puntos": [
+    {
+     "titulo": "A quién pedirla",
+     "texto": "La guía ESGO-ESTRO-ESP 2025 la recomienda en todos los carcinomas de endometrio (POLE, proteínas MMR y p53), además de receptores de estrógenos. El estudio de POLE puede omitirse en estadio I de bajo riesgo.",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "titulo": "POLE mutado",
+     "texto": "Muy buen pronóstico: 98 % libre de recidiva a 5 años en PORTEC-3. En estadios I–II la guía lo sitúa en riesgo bajo, sin adyuvancia.",
+     "refs": [
+      2,
+      1
+     ]
+    },
+    {
+     "titulo": "p53 anormal",
+     "texto": "El peor pronóstico y el mayor beneficio de añadir quimioterapia: supervivencia global a 10 años 52,7 % vs 36,6 % (HR 0,52; 0,30–0,91) en PORTEC-3, en un análisis post hoc.",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "titulo": "MMRd y NSMP",
+     "texto": "En MMRd no se vio beneficio claro de la quimioterapia. En NSMP dependió del receptor de estrógenos. En MMRd en estadio III–IVA la guía contempla quimioterapia con inmunoterapia.",
+     "refs": [
+      3,
+      1
+     ]
+    },
+    {
+     "titulo": "Riesgo intermedio-alto",
+     "texto": "PORTEC-4a comparó decidir según el perfil molecular con braquiterapia para todas: recidiva vaginal a 5 años 4,5 % vs 1,6 %, dentro del margen de no inferioridad (7 puntos). El 46 % tenía perfil favorable y se ahorró la adyuvancia.",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "titulo": "Qué clasificación usar",
+     "texto": "ESMO 2022 y ESGO 2025 pronostican de forma similar (índice C 0,728 y 0,720), pero el 12 % cambia de grupo.",
+     "refs": [
+      5
+     ]
+    }
+   ],
+   "incertidumbre": [
+    "La guía no da pautas firmes para POLEmut en estadio III–IVA.",
+    "En estadio IA1 o IC con p53 anormal, el riesgo es incierto y en general no se recomienda adyuvancia.",
+    "El efecto por clase procede de análisis post hoc; faltan ensayos diseñados por clase."
+   ],
+   "referencias": [
+    {
+     "cita": "Concin N, et al. Guía ESGO-ESTRO-ESP de endometrio 2025. Lancet Oncol. 2025;26(8):e423-e435.",
+     "pmid": "40744042",
+     "doi": "10.1016/S1470-2045(25)00167-6",
+     "url": "https://www.esgo.org/media/2026/02/PocketGuidelinesA5_EndometrialCarcinoma.pdf",
+     "base": "secundaria",
+     "nota": "Recomendaciones leídas en la guía de bolsillo de ESGO. El artículo tiene dos correcciones (octubre de 2025 y noviembre de 2026) que no hemos podido abrir."
+    },
+    {
+     "cita": "León-Castillo A, et al. PORTEC-3 molecular. J Clin Oncol. 2020;38(29):3388-3397.",
+     "pmid": "32749941",
+     "doi": "10.1200/JCO.20.00549",
+     "url": "",
+     "base": "abstract",
+     "nota": ""
+    },
+    {
+     "cita": "Post CCB, et al. PORTEC-3 a 10 años. Lancet Oncol. 2025;26(10):1370-1381.",
+     "pmid": "40921169",
+     "doi": "10.1016/S1470-2045(25)00379-1",
+     "url": "",
+     "base": "abstract",
+     "nota": ""
+    },
+    {
+     "cita": "van den Heerik ASVM, et al. PORTEC-4a. Lancet Oncol. 2026;27(1):23-35.",
+     "pmid": "41449145",
+     "doi": "10.1016/S1470-2045(25)00612-6",
+     "url": "",
+     "base": "abstract",
+     "nota": ""
+    },
+    {
+     "cita": "Kildal W, et al. Int J Gynecol Cancer. 2026;37(1):105696.",
+     "pmid": "43204993",
+     "doi": "10.1016/j.ijgc.2026.105696",
+     "url": "",
+     "base": "abstract",
+     "nota": ""
+    }
+   ],
+   "articulos": [
+    "43204993",
+    "43250815"
+   ]
+  },
+  {
+   "id": "cirugia-cervix",
+   "titulo": "Cirugía menos radical y fertilidad en cérvix",
+   "organo": "cervix",
+   "orden": 6,
+   "actualizado": "2027-01-01",
+   "cambio": "Primera versión.",
+   "enBreve": "En tumores de hasta 2 cm y bajo riesgo, la histerectomía simple no es inferior a la radical y deja menos secuelas urinarias. La cirugía conservadora de la fertilidad es segura si se respetan esos criterios.",
+   "puntos": [
+    {
+     "titulo": "Histerectomía simple",
+     "texto": "SHAPE (700 pacientes, ≤2 cm e invasión limitada): recidiva pélvica a 3 años 2,52 % con simple y 2,17 % con radical, dentro del margen, con menos incontinencia y retención urinaria.",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "titulo": "Conización y fertilidad",
+     "texto": "Recidiva a 2 años del 3,5 % (0,9–9,0) en ConCerv. En GOG-0278, libre de recidiva a 3 años del 94,8 % tras conización y ninguna recidiva tras histerectomía simple; 31 mujeres deseaban un embarazo y hubo 16.",
+     "refs": [
+      2,
+      3
+     ]
+    },
+    {
+     "titulo": "Dónde está el límite",
+     "texto": "La guía europea de 2023 ofrece preservar la fertilidad en tumores <2 cm y no la considera estándar por encima. En una serie japonesa de traquelectomías, fuera de los criterios ConCerv y GOG-0278 solo el 76,4 % estaba libre de recidiva a 3 años, frente a cerca del 97 % dentro de ellos.",
+     "refs": [
+      4,
+      5
+     ]
+    },
+    {
+     "titulo": "Vía de abordaje",
+     "texto": "La laparotomía es el estándar para la histerectomía radical desde LACC: libre de enfermedad a 4,5 años 86,0 % con mínimamente invasiva y 96,5 % con abierta. La guía solo admite la mínimamente invasiva en tumores <2 cm con márgenes libres tras conización, en centros expertos y con información completa.",
+     "refs": [
+      6,
+      4
+     ]
+    }
+   ],
+   "incertidumbre": [
+    "La guía de 2023 es anterior a SHAPE: su actualización puede ampliar la cirugía simple.",
+    "La vía mínimamente invasiva en la histerectomía simple no se ha resuelto con un ensayo específico en las fuentes revisadas.",
+    "Los estudios de fertilidad son de un solo brazo."
+   ],
+   "referencias": [
+    {
+     "cita": "Plante M, et al. SHAPE. N Engl J Med. 2024;390(9):819-829.",
+     "pmid": "38416430",
+     "doi": "10.1056/NEJMoa2308900",
+     "url": "",
+     "base": "abstract",
+     "nota": ""
+    },
+    {
+     "cita": "Schmeler KM, et al. ConCerv. Int J Gynecol Cancer. 2021;31(10):1317-1325.",
+     "pmid": "34493587",
+     "doi": "10.1136/ijgc-2021-002921",
+     "url": "",
+     "base": "abstract",
+     "nota": ""
+    },
+    {
+     "cita": "Covens A, et al. GOG-0278. Gynecol Oncol. 2025;195:59-65.",
+     "pmid": "40056831",
+     "doi": "10.1016/j.ygyno.2025.03.005",
+     "url": "",
+     "base": "abstract",
+     "nota": ""
+    },
+    {
+     "cita": "Cibula D, et al. Guía ESGO/ESTRO/ESP de cérvix 2023. Virchows Arch. 2023;482(6):935-966.",
+     "pmid": "37145263",
+     "doi": "10.1007/s00428-023-03552-3",
+     "url": "",
+     "base": "texto",
+     "nota": ""
+    },
+    {
+     "cita": "Sekiyama K, et al. Gynecol Oncol. 2026;216:71-79.",
+     "pmid": "43198328",
+     "doi": "10.1016/j.ygyno.2026.12.005",
+     "url": "",
+     "base": "abstract",
+     "nota": ""
+    },
+    {
+     "cita": "Ramirez PT, et al. LACC. N Engl J Med. 2018;379(20):1895-1904.",
+     "pmid": "30380365",
+     "doi": "10.1056/NEJMoa1806395",
+     "url": "",
+     "base": "abstract",
+     "nota": ""
+    }
+   ],
+   "articulos": [
+    "43198328"
+   ]
   }
  ],
  "articulos": [
@@ -54,7 +703,23 @@
    "ojo": "Datos de congreso. Por intención de tratar sí se cumplió el margen (0,78; −0,27 a 1,94).",
    "nota": "",
    "doi": "",
-   "url": "https://www.cancernetwork.com/view/omitting-axillary-treatment-reduces-lymphedema-but-misses-non-inferiority-margin-in-breast-cancer"
+   "url": "https://www.cancernetwork.com/view/omitting-axillary-treatment-reduces-lymphedema-but-misses-non-inferiority-margin-in-breast-cancer",
+   "practica": "todavia-no",
+   "practicaPor": "No cumple la no inferioridad en el análisis por protocolo: no basta para dejar la axila sin cirugía ni radioterapia.",
+   "detalle": {
+    "poblacion": "1.900 mujeres de 115 centros del Reino Unido, Australia y Nueva Zelanda, con tumor de hasta 5 cm y 1–2 ganglios centinela con macrometástasis (>2 mm). Se admitía la extensión extraganglionar.",
+    "intervencion": "Tratamiento sistémico sin tratar la axila (962) frente a tratamiento axilar (938): radioterapia en el 59 % y linfadenectomía en el 36 %.",
+    "resultados": "Recidiva axilar a 5 años, por protocolo: 14/831 (1,7 %) vs 5/820 (0,6 %); diferencia 1,07 puntos (IC 95 % 0,05–2,27), por encima del margen de 2. Por intención de tratar: 1,6 % vs 0,8 %; diferencia 0,78 (−0,27 a 1,94), dentro del margen.\nTras mastectomía la diferencia fue de 3,26 puntos (0,38–6,94; 9 vs 2 eventos) y tras cirugía conservadora de 0,31 (−0,74 a 1,45), sin interacción significativa.\nSin diferencias demostradas en metástasis a distancia (HR 1,07; 0,72–1,59), supervivencia libre de enfermedad (HR 1,16; 0,85–1,59) ni global (HR 1,26; 0,88–1,82).",
+    "seguridad": "Linfedema (cuestionario LBCQ, Reino Unido): 13,5 % vs 22,9 %, diferencia −9,37 puntos (−13,52 a −5,21). Mejor función del brazo y calidad de vida sin tratamiento axilar.",
+    "limitaciones": "Datos de congreso conocidos por una noticia, no por el artículo. Pocos eventos, y los dos análisis llevan a conclusiones distintas. La diferencia entre mastectomía y conservación es exploratoria.",
+    "implicacion": "Con 1–2 macrometástasis se puede evitar la linfadenectomía, pero no prescindir de todo tratamiento axilar de forma general. Tras mastectomía conviene especial prudencia. El beneficio en linfedema es real y merece hablarse con la paciente."
+   },
+   "detalleFuentes": [
+    {
+     "titulo": "Noticia de CancerNetwork sobre la comunicación GS2-5",
+     "url": "https://www.cancernetwork.com/view/omitting-axillary-treatment-reduces-lymphedema-but-misses-non-inferiority-margin-in-breast-cancer"
+    }
+   ]
   },
   {
    "id": "43164535",
@@ -80,7 +745,36 @@
    "ojo": "No demuestra equivalencia con la cirugía; mediana de 4,3 años.",
    "nota": "",
    "doi": "10.1200/JCO-26-02543",
-   "url": ""
+   "url": "",
+   "practica": "todavia-no",
+   "practicaPor": "Es un solo brazo con 195 mujeres y 4,3 años de seguimiento: abre la puerta a ensayos, no a omitir la cirugía fuera de ellos.",
+   "detalle": {
+    "contexto": "Entre las mujeres con tumores HER2 positivos, la respuesta patológica completa tras la neoadyuvancia ronda el 60 %, de modo que a menudo se opera una mama sin tumor residual. El ensayo pregunta si, cuando la exploración y la imagen no muestran enfermedad, puede bastar la radioterapia.",
+    "poblacion": "353 mujeres de 20 a 74 años con cáncer HER2 positivo cT1–2 N0 M0 (≤5 cm), de 47 centros japoneses, incluidas entre noviembre de 2019 y marzo de 2023; 342 eran elegibles. Primero solo se admitieron tumores con receptores hormonales negativos y, tras una enmienda de 2021, también positivos.",
+    "intervencion": "Tratamiento sistémico primario con quimioterapia, trastuzumab y pertuzumab. Si había respuesta clínica completa, se omitían la cirugía de la mama y la de la axila y se daba radioterapia de toda la mama con sobreimpresión en el lecho (50 Gy en 25 fracciones o 42,56 Gy en 16, más 16 Gy en 8), sin irradiación ganglionar, y se completaba el bloqueo HER2 hasta 18 ciclos.\nRespuesta clínica completa: sin tumor palpable y sin lesión residual en resonancia con contraste ni en ecografía. Con receptores hormonales positivos, la biopsia con aguja del lecho era obligatoria; con receptores negativos, solo si la imagen dejaba dudas. Quien no la alcanzaba se operaba.",
+    "resultados": "Respuesta clínica completa en 195 de las 340 que iniciaron tratamiento (57 %): 128 con receptores hormonales negativos y 67 con positivos.\nSupervivencia libre de metástasis a distancia a 3 años: 98,5 % (IC 95 % 95,3–99,5), por encima del umbral fijado del 93 %. Supervivencia global: 99,0 % (96,0–99,7). Hubo 4 eventos: 2 recidivas a distancia y 2 muertes por otras causas.\nRecidiva locorregional a 3 años: 1,5 % (0,4–4,1). Fueron 5 en todo el seguimiento (2,6 %): 4 aisladas en la misma mama, rescatadas con mastectomía y ganglio centinela, y 1 en mamaria interna y supraclavicular con metástasis. No hubo recidivas axilares. Las 5 tenían una biopsia del lecho previa sin tumor.",
+    "seguridad": "Durante el tratamiento sistémico: neutropenia de grado 3–4 en el 25,9 %, neutropenia febril en el 7,6 % y una muerte por sepsis relacionada con el tratamiento. Insuficiencia cardiaca de grado 3 en 3 de 186. Resultado estético bueno o excelente, según el médico, en el 95,2 % a 3 años.",
+    "limitaciones": "Sin brazo quirúrgico: superar un umbral histórico no demuestra que equivalga a operar.\nRespuesta clínica no es respuesta patológica. De las 128 con receptores negativos, solo 61 tenían biopsia, y una biopsia negativa no evitó 5 recidivas.\nSin pieza quirúrgica se pierde el dato que decide si hay que escalar el tratamiento posoperatorio.\nSeguimiento corto para recidiva local, calidad de vida no recogida de forma completa y población solo japonesa, sin ganglios afectados ni tumores >5 cm.",
+    "implicacion": "Fuera de ensayo, la cirugía tras la neoadyuvancia sigue siendo el estándar. El resultado sirve para responder a la paciente que pregunta por evitarla y para valorar derivarla a un estudio. Si se abre esta vía, habrá que acordar antes cómo se confirma la respuesta: el ensayo estadounidense comparable exigía biopsia asistida por vacío con al menos 12 cilindros."
+   },
+   "detalleFuentes": [
+    {
+     "titulo": "Resumen del artículo en PubMed",
+     "url": ""
+    },
+    {
+     "titulo": "Noticia detallada en OncoDaily (selección, radioterapia, recidivas y seguridad)",
+     "url": "https://oncodaily.com/breast-oncology/amateras-bc"
+    },
+    {
+     "titulo": "Noticia en Oncology Learning Network (enmienda y subgrupos)",
+     "url": "https://www.hmpgloballearningnetwork.com/site/onc/news/amateras-bc-meets-3-year-survival-endpoint-after-breast-surgery-omission-selected"
+    },
+    {
+     "titulo": "Kuerer et al., JAMA Oncol 2025 (ensayo estadounidense)",
+     "url": "https://doi.org/10.1001/jamaoncol.2025.0207"
+    }
+   ]
   },
   {
    "id": "43223208",
@@ -105,7 +799,23 @@
    "ojo": "Reclutamiento de 2004 a 2011; fibrosis valorada en 825 pacientes.",
    "nota": "",
    "doi": "10.1016/S1470-2045(26)00518-8",
-   "url": ""
+   "url": "",
+   "practica": "refuerza",
+   "practicaPor": "Apoya mantener 16 Gy de sobreimpresión y no escalar a 26 Gy de rutina, tampoco en mujeres jóvenes.",
+   "detalle": {
+    "poblacion": "2.421 mujeres de hasta 50 años (mediana de 45) de Países Bajos, Francia y Alemania, con tumores pT1–2 pN0–2a y extirpación completa, incluidas entre 2004 y 2011.",
+    "intervencion": "Tras 50 Gy en 25 fracciones sobre toda la mama, sobreimpresión de 26 Gy (1.210) frente a 16 Gy (1.211).",
+    "resultados": "Mediana de seguimiento de 11,7 años. Recidiva local a 10 años: 2,8 % (1,9–3,9) vs 4,4 % (3,4–5,8); HR de subdistribución 0,61 (0,39–0,96; p = 0,032). Son 1,6 puntos menos en términos absolutos.",
+    "seguridad": "Fibrosis moderada o grave: 48 % (211/439) vs 27 % (104/386). Dolor costal: 43 % vs 35 %. Fracturas costales: 6,9 % vs 3,2 %.",
+    "limitaciones": "Tratamiento sistémico y técnica de hace más de 15 años, lo que puede alejar el riesgo basal del actual. La fibrosis solo se valoró en una parte de las pacientes (825).",
+    "implicacion": "La edad por sí sola no justifica 26 Gy: se evitan unas 16 recidivas locales por cada 1.000 mujeres a cambio de más fibrosis, dolor y fracturas costales. Puede discutirse de forma individual si el riesgo local es muy alto."
+   },
+   "detalleFuentes": [
+    {
+     "titulo": "Resumen del artículo en PubMed",
+     "url": ""
+    }
+   ]
   },
   {
    "id": "43111415",
@@ -130,7 +840,31 @@
    "ojo": "Mediana de 32,3 meses; supervivencia global inmadura; bradicardia 11,3 % vs 3,2 %.",
    "nota": "",
    "doi": "10.1056/NEJMoa2608669",
-   "url": ""
+   "url": "",
+   "practica": "todavia-no",
+   "practicaPor": "Resultado sólido y con respaldo de la guía ESMO 2026, pero a finales de noviembre de 2026 aún no estaba autorizado en la Unión Europea.",
+   "detalle": {
+    "poblacion": "4.170 pacientes con cáncer de mama RE positivo y HER2 negativo, estadio I–III, con riesgo intermedio o alto tras la cirugía, con o sin quimioterapia.",
+    "intervencion": "Giredestrant oral (2.084) frente a hormonoterapia estándar con tamoxifeno o inhibidor de aromatasa (2.086). Abierto.",
+    "resultados": "Análisis intermedio con 336 eventos y 32,3 meses de mediana. Recidiva invasiva o muerte: 6,7 % vs 9,4 %; HR 0,70 (0,57–0,87; p = 0,001). Muertes: 2,7 % vs 3,4 %; HR 0,79 (0,56–1,12), sin diferencia demostrada.",
+    "seguridad": "Efectos adversos en el 94,9 % vs 94,4 %. Artralgia: 48,0 % vs 50,1 % con inhibidor de aromatasa y 31,0 % con tamoxifeno. Bradicardia: 11,3 % vs 3,2 %. Abandonos por toxicidad: 5,3 % vs 8,2 %.",
+    "limitaciones": "Análisis intermedio, diseño abierto y financiación de Roche. Supervivencia global inmadura. No se combinó con inhibidores de CDK4/6, así que no responde a qué hacer en quienes los necesitan.",
+    "implicacion": "Sin cambios inmediatos en la consulta. La guía ESMO de noviembre de 2026 lo contempla en alto riesgo seleccionado [I, B], según la información consultada. Conviene seguir la autorización europea y la financiación."
+   },
+   "detalleFuentes": [
+    {
+     "titulo": "Resumen del artículo en PubMed",
+     "url": ""
+    },
+    {
+     "titulo": "Situación regulatoria, Europe Pharma Today (27-11-2026)",
+     "url": "https://europepharmatoday.com/news/roche-wilserdly-giredestrant-fda-adjuvant-november-2026"
+    },
+    {
+     "titulo": "Guía ESMO 2026, resumida por OncoDaily",
+     "url": "https://oncodaily.com/breast-oncology/esmo-2026-early-breast-cancer"
+    }
+   ]
   },
   {
    "id": "43250815",
@@ -157,7 +891,22 @@
    "ojo": "Clasificación completa en 121; el dato de POLEmut depende de una paciente.",
    "nota": "",
    "doi": "10.1016/j.jogoh.2026.103364",
-   "url": ""
+   "url": "",
+   "practica": "refuerza",
+   "practicaPor": "Apoya seguir haciendo ganglio centinela aunque se conozca el perfil molecular.",
+   "detalle": {
+    "poblacion": "269 pacientes con cáncer de endometrio de 19 centros franceses, operadas entre enero y junio de 2023; 235 con resultado del centinela y 121 con clasificación molecular completa.",
+    "intervencion": "Se comparó la frecuencia de centinela afectado según la clase molecular y según los grupos de riesgo ESGO, con y sin clasificación molecular.",
+    "resultados": "Centinela afectado en 19 de 235 (8,1 %): MMRd 8/62 (12,9 %), POLEmut 1/9 (11,1 %), p53abn 2/19 (10,5 %) y NSMP 1/31 (3,2 %).\nPor riesgo ESGO sin datos moleculares: 0/87 en bajo, 9,6 % en intermedio, 16,1 % en intermedio-alto y 13,9 % en alto. Con ellos: 2,2 %, 26,3 %, 11,1 % y 10,7 %.",
+    "limitaciones": "Retrospectivo, con pocos eventos y menos de la mitad con clasificación completa. Las cifras por clase son imprecisas y no permiten compararlas entre sí.",
+    "implicacion": "La clasificación molecular orienta la adyuvancia, pero no predice lo bastante la afectación ganglionar como para ahorrar el centinela."
+   },
+   "detalleFuentes": [
+    {
+     "titulo": "Resumen del artículo en PubMed",
+     "url": ""
+    }
+   ]
   },
   {
    "id": "43209828",
@@ -183,7 +932,22 @@
    "ojo": "No cubre la afectación limitada (1–3 ganglios).",
    "nota": "",
    "doi": "10.1093/bjsopen/zrag169",
-   "url": ""
+   "url": "",
+   "practica": "refuerza",
+   "practicaPor": "Da seguridad a la omisión del centinela con criterios ASCO: la carga ganglionar alta es muy rara.",
+   "detalle": {
+    "poblacion": "13.212 mujeres del registro sueco (2014–2023) que cumplían criterios ASCO: posmenopáusicas de ≥50 años, tumor unifocal ≤2 cm, grado 1–2, ductal, RE positivo y HER2 negativo.",
+    "intervencion": "Estudio de registro: frecuencia de ≥4 ganglios positivos y validación de un modelo para predecirla.",
+    "resultados": "≥4 ganglios: 0,5 % (60). En T1a–b, 0,1 % (6/5.933); por debajo de 8 mm, 0 de 2.499; en T1c, 0,6–1,0 %. De 1 a 3 ganglios: 4,9 % (641).\nUn modelo basado en el tamaño discriminó de forma moderada (AUC 0,759; 0,677–0,841) y no ofreció beneficio neto frente a no hacer centinela a ninguna.",
+    "limitaciones": "No constaba la ecografía axilar, que se dio por normal. Se usó el tamaño patológico, no el clínico. Quedaron fuera las pacientes con centinela positivo sin linfadenectomía posterior, y se incluyeron mastectomías.",
+    "implicacion": "En la candidata que cumple criterios, omitir el centinela rara vez deja sin detectar una axila con alta carga, la que cambiaría la indicación de CDK4/6 o de radioterapia ganglionar. No hace falta un modelo adicional para decidir."
+   },
+   "detalleFuentes": [
+    {
+     "titulo": "Texto completo en PubMed Central",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13883388/"
+    }
+   ]
   },
   {
    "id": "43231472",
@@ -209,7 +973,22 @@
    "ojo": "Solo 8 ensayos aleatorizados; confianza baja o muy baja.",
    "nota": "",
    "doi": "10.1001/jamasurg.2026.6079",
-   "url": ""
+   "url": "",
+   "practica": "refuerza",
+   "practicaPor": "Apoya usar isótopo o fluorescencia en lugar de azul solo; la confianza en la evidencia es baja.",
+   "detalle": {
+    "poblacion": "62 estudios (8 aleatorizados) con 10.510 pacientes con cáncer de mama.",
+    "intervencion": "Metaanálisis en red de trazadores para detectar el ganglio centinela, con el azul solo como comparador.",
+    "resultados": "Odds ratio de detección frente a azul: isótopo 2,44 (1,49–4,00); fluorescencia 2,73 (1,80–4,12); azul más fluorescencia 4,71 (2,93–7,59); fluorescencia más isótopo 5,92 (2,89–12,13); los tres juntos 18,46 (3,22–105,84). Óxido de hierro superparamagnético 3,80 (1,86–7,77). Sin ventaja con carbón ni con ecografía con contraste.",
+    "limitaciones": "Confianza baja o muy baja, predominio de estudios no aleatorizados e intervalos amplios. La ventaja de los trazadores únicos se vio solo en cirugía primaria.",
+    "implicacion": "Si se usa azul solo, hay argumentos para añadir otro trazador o cambiarlo. Tras neoadyuvancia, un trazador único no mostró esa ventaja."
+   },
+   "detalleFuentes": [
+    {
+     "titulo": "Resumen del artículo en PubMed",
+     "url": ""
+    }
+   ]
   },
   {
    "id": "43253707",
@@ -235,7 +1014,22 @@
    "ojo": "No establece equivalencia; irradiación ganglionar habitual.",
    "nota": "",
    "doi": "10.1016/j.amjsurg.2026.117459",
-   "url": ""
+   "url": "",
+   "practica": "todavia-no",
+   "practicaPor": "Son 7 cohortes observacionales con radioterapia ganglionar habitual: no permite generalizar la omisión.",
+   "detalle": {
+    "poblacion": "581 pacientes de 7 cohortes observacionales con enfermedad cN2–3 o ≥4 ganglios afectados al inicio que respondieron a la neoadyuvancia.",
+    "intervencion": "Cirugía axilar limitada sin linfadenectomía, en general con irradiación ganglionar.",
+    "resultados": "11 recidivas axilares: 1,89 % (0,95–3,36).",
+    "limitaciones": "Sin grupo control, con pacientes muy seleccionadas. Una recidiva baja no demuestra equivalencia con la linfadenectomía.",
+    "implicacion": "Una carga alta inicial con buena respuesta puede discutirse en comité, pero la linfadenectomía sigue siendo la referencia fuera de protocolo. Los datos no son aplicables si no se irradia la axila."
+   },
+   "detalleFuentes": [
+    {
+     "titulo": "Resumen del artículo en PubMed",
+     "url": ""
+    }
+   ]
   },
   {
    "id": "43250654",
@@ -260,7 +1054,22 @@
    "ojo": "Muestra pequeña; sin toxicidad tardía.",
    "nota": "",
    "doi": "10.1016/j.breast.2026.104987",
-   "url": ""
+   "url": "",
+   "practica": "todavia-no",
+   "practicaPor": "Serie retrospectiva de 94 pacientes: invita a vigilar el hemograma, no fija cuándo empezar el fármaco.",
+   "detalle": {
+    "poblacion": "94 pacientes con cáncer de mama en estadio II–III y ganglios positivos, de dos hospitales chinos (2021–2025).",
+    "intervencion": "Inhibidor de CDK4/6 después de la radioterapia (secuencial) frente a durante ella (simultáneo).",
+    "resultados": "Menos toxicidad de grado ≥3 con la pauta secuencial: OR 0,078 (0,012–0,520). Con la simultánea, leucopenia 25 % vs 4 % y neutropenia 22,7 % vs 0 %. Después de la radioterapia no hubo diferencias.",
+    "limitaciones": "Retrospectivo, pequeño y con intervalo muy amplio. Seguimiento de 905 días, insuficiente para toxicidad tardía o eficacia.",
+    "implicacion": "Si no corre prisa, terminar la radioterapia antes de empezar parece más seguro. Si se simultanean, hacen falta hemogramas frecuentes."
+   },
+   "detalleFuentes": [
+    {
+     "titulo": "Resumen del artículo en PubMed",
+     "url": ""
+    }
+   ]
   },
   {
    "id": "43256966",
@@ -286,7 +1095,22 @@
    "ojo": "Observacional; no define una pauta de seguimiento.",
    "nota": "",
    "doi": "10.1002/ijc.70884",
-   "url": ""
+   "url": "",
+   "practica": "todavia-no",
+   "practicaPor": "Identifica una asociación, pero no define una pauta de seguimiento distinta.",
+   "detalle": {
+    "poblacion": "304 mujeres con cáncer de mama contralateral y 597 controles, dentro de una cohorte de 10.734 supervivientes.",
+    "intervencion": "Densidad mamográfica antes del tratamiento y en dos controles posteriores, >30 % frente a ≤10 %.",
+    "resultados": "OR de cáncer contralateral: 2,06 (1,13–3,75) antes del tratamiento, 2,59 (1,56–4,31) en el primer control y 2,07 (1,21–3,56) en el segundo. Un descenso de densidad ≥5 % se asoció a menos riesgo solo en tumores RE positivos con tamoxifeno: OR 0,45 (0,22–0,93).",
+    "limitaciones": "Observacional. El hallazgo del tamoxifeno procede de un subgrupo con mamografía analógica.",
+    "implicacion": "La densidad puede sumarse a edad, genética e historia familiar al planificar el seguimiento, pero por sí sola no justifica pruebas adicionales."
+   },
+   "detalleFuentes": [
+    {
+     "titulo": "Resumen del artículo en PubMed",
+     "url": ""
+    }
+   ]
   },
   {
    "id": "43243710",
@@ -312,7 +1136,22 @@
    "ojo": "No mide resultados tras fallo real del mapeo.",
    "nota": "",
    "doi": "10.1016/j.suronc.2026.102634",
-   "url": ""
+   "url": "",
+   "practica": "refuerza",
+   "practicaPor": "Apoya la estadificación específica de cada lado cuando falla el mapeo, sin sustituirla por un muestreo selectivo.",
+   "detalle": {
+    "poblacion": "224 pacientes con cáncer de endometrio de un solo centro (2021–2025).",
+    "intervencion": "Ganglio centinela con registro de la localización de cada ganglio positivo.",
+    "resultados": "Detección en el 96,0 %, bilateral en el 90,2 %. Hubo 33 centinelas positivos en 23 pacientes (10,3 %); 9 de 33 (27,3 %) estaban en posición atípica. En 6 de 23 pacientes (26,1 %; 10,2–48,4) solo había afectación atípica.",
+    "limitaciones": "Unicéntrico, retrospectivo y con 23 casos positivos. No estudió qué ocurre tras un fallo real del mapeo.",
+    "implicacion": "Buscar el centinela fuera de las localizaciones habituales. Si un lado no mapea, muestrear solo las zonas típicas podría dejar sin detectar enfermedad."
+   },
+   "detalleFuentes": [
+    {
+     "titulo": "Resumen del artículo en PubMed",
+     "url": ""
+    }
+   ]
   },
   {
    "id": "43233820",
@@ -337,7 +1176,22 @@
    "ojo": "Datos reconstruidos de curvas; no valida reducir revisiones.",
    "nota": "",
    "doi": "10.1016/j.ijgc.2026.105710",
-   "url": ""
+   "url": "",
+   "practica": "todavia-no",
+   "practicaPor": "Ayuda a informar del riesgo a lo largo del tiempo, pero no prueba que se puedan espaciar las revisiones.",
+   "detalle": {
+    "poblacion": "7.989 pacientes con cáncer de endometrio inicial de 10 ensayos aleatorizados.",
+    "intervencion": "Reconstrucción de las curvas de supervivencia para estimar cuándo aparecen las recidivas.",
+    "resultados": "Recidiva acumulada: 5,2 % (4,1–6,3) al año y 15,6 % (12,3–19,3) a los 5 años. El riesgo anual bajó del 5,2 % el primer año al 1,8 % (0,9–2,9) el quinto. En dos ensayos con seguimiento largo fue menor del 1 % anual entre los años 5 y 14.",
+    "limitaciones": "Datos reconstruidos, no individuales. Mezcla ensayos con riesgos y tratamientos distintos y no compara pautas de seguimiento.",
+    "implicacion": "Concentrar la vigilancia en los primeros 2–3 años es coherente con estos datos. Son útiles para explicar a la paciente cómo baja el riesgo."
+   },
+   "detalleFuentes": [
+    {
+     "titulo": "Resumen del artículo en PubMed",
+     "url": ""
+    }
+   ]
   },
   {
    "id": "43204993",
@@ -363,7 +1217,22 @@
    "ojo": "Pacientes de 2006–2017.",
    "nota": "",
    "doi": "10.1016/j.ijgc.2026.105696",
-   "url": ""
+   "url": "",
+   "practica": "refuerza",
+   "practicaPor": "Ambas clasificaciones pronostican de forma similar: no hay motivo para dejar la vigente, ESGO-ESTRO-ESP 2025.",
+   "detalle": {
+    "poblacion": "1.228 pacientes de Oslo con cáncer de endometrio tratadas entre 2006 y 2017; 1.191 clasificables con ambos sistemas.",
+    "intervencion": "Grupos de riesgo de ESMO 2022 frente a ESGO-ESTRO-ESP 2025.",
+    "resultados": "Cambió de grupo el 12,0 % (143): el 6,4 % subió y el 5,6 % bajó. Con ESGO 2025 hay menos pacientes en riesgo intermedio-alto (39 vs 80) y más en alto (427 vs 359). Índice C de 0,728 (ESMO) y 0,720 (ESGO), sin mejora de reclasificación demostrada (−0,24; −0,66 a 0,051).",
+    "limitaciones": "Retrospectivo, de un centro, con tratamientos de otra época. Mide pronóstico, no qué sistema selecciona mejor la adyuvancia.",
+    "implicacion": "Una de cada ocho pacientes puede recibir una recomendación distinta según la guía. Conviene que el comité use una sola y la deje escrita en el informe."
+   },
+   "detalleFuentes": [
+    {
+     "titulo": "Resumen del artículo en PubMed",
+     "url": ""
+    }
+   ]
   },
   {
    "id": "43243471",
@@ -389,7 +1258,22 @@
    "ojo": "Serie muy seleccionada; el 100 % no es extrapolable.",
    "nota": "",
    "doi": "10.1097/AOG.0000000000006509",
-   "url": ""
+   "url": "",
+   "practica": "refuerza",
+   "practicaPor": "Apoya la histerectomía como tratamiento de la hiperplasia atípica y desaconseja la resección local aislada.",
+   "detalle": {
+    "poblacion": "49 mujeres posmenopáusicas con hiperplasia atípica que rechazaron la histerectomía y los progestágenos (2014–2023).",
+    "intervencion": "Resonancia, resección completa del endometrio por vía histeroscópica y vigilancia con ecografía y biopsia cada 6 meses durante 2 años, y después anual.",
+    "resultados": "Cáncer oculto en 19 de 49 (38,8 %), pese a que la resonancia no mostró signos de sospecha en ninguna. Las 30 restantes desarrollaron adenocarcinoma durante la vigilancia, con una mediana de 48,0 meses (36,0–60,0).",
+    "limitaciones": "Serie pequeña y muy seleccionada, sin grupo control. La progresión del 100 % no debe extrapolarse a toda hiperplasia atípica.",
+    "implicacion": "A quien rechaza la cirugía hay que explicarle que una resonancia normal no descarta cáncer y que la resección sola no resuelve la enfermedad. Los progestágenos siguen siendo la alternativa que comentar."
+   },
+   "detalleFuentes": [
+    {
+     "titulo": "Resumen del artículo en PubMed",
+     "url": ""
+    }
+   ]
   },
   {
    "id": "43198328",
@@ -414,7 +1298,22 @@
    "ojo": "Clasificación con datos posoperatorios.",
    "nota": "",
    "doi": "10.1016/j.ygyno.2026.12.005",
-   "url": ""
+   "url": "",
+   "practica": "refuerza",
+   "practicaPor": "Apoya reservar la cirugía conservadora para tumores con perfil de bajo riesgo.",
+   "detalle": {
+    "poblacion": "124 mujeres con cáncer de cérvix de 5 centros japoneses (2005–2023) tratadas con traquelectomía.",
+    "intervencion": "Tres grupos: cumplen criterios ConCerv (A, 40), cumplen solo GOG-0278 (B, 29) o ninguno (C, 55).",
+    "resultados": "Libre de recidiva a 3 años: 97,4 %, 96,6 % y 76,4 %. HR sin ajustar de C frente a A: 11,35 (1,49–86,34). Supervivencia global: 100 %, 100 % y 92,7 %; las 7 muertes fueron del grupo C. Recién nacido vivo entre quienes lo intentaron: 10/16, 4/14 y 17/24.",
+    "limitaciones": "Retrospectivo, con pocos eventos e intervalo muy amplio. Los grupos se asignaron con datos posoperatorios, que no siempre se conocen al decidir.",
+    "implicacion": "Con criterios de bajo riesgo, la preservación de la fertilidad tiene buenos resultados. Fuera de ellos, hay que explicar que cerca de una de cada cuatro había recidivado a los 3 años."
+   },
+   "detalleFuentes": [
+    {
+     "titulo": "Resumen del artículo en PubMed",
+     "url": ""
+    }
+   ]
   },
   {
    "id": "43242508",
@@ -439,7 +1338,22 @@
    "ojo": "Solo 22 recidivas.",
    "nota": "",
    "doi": "10.3802/jgo.2027.38.e61",
-   "url": ""
+   "url": "",
+   "practica": "todavia-no",
+   "practicaPor": "Solo 22 recidivas y un centro: no basta para cambiar el seguimiento.",
+   "detalle": {
+    "poblacion": "343 pacientes tratadas por cáncer de cérvix en un centro (2002–2022), con 57 meses de seguimiento.",
+    "intervencion": "Prueba de VPH en el seguimiento, tras cirugía conservadora de la fertilidad o tras histerectomía.",
+    "resultados": "22 recidivas (6,4 %). Tras cirugía conservadora: sensibilidad 75,0 % (59,7–92,8) y especificidad 80,4 %. Tras histerectomía: sensibilidad 33,3 % (19,2–49,5) y especificidad 91,8 %.",
+    "limitaciones": "Retrospectivo y con muy pocas recidivas, por lo que la sensibilidad es imprecisa.",
+    "implicacion": "Tras cirugía conservadora, el VPH puede complementar la exploración y la citología. Tras histerectomía, un VPH negativo no tranquiliza."
+   },
+   "detalleFuentes": [
+    {
+     "titulo": "Resumen del artículo en PubMed",
+     "url": ""
+    }
+   ]
   },
   {
    "id": "43196259",
@@ -464,7 +1378,22 @@
    "ojo": "Recuento manual; falta validar su uso rutinario.",
    "nota": "",
    "doi": "10.1002/ijc.70865",
-   "url": ""
+   "url": "",
+   "practica": "todavia-no",
+   "practicaPor": "Mejora la discriminación, pero el recuento es manual y falta validarlo en la rutina.",
+   "detalle": {
+    "poblacion": "4.737 mujeres VPH positivas de 25 a 65 años de la cohorte IRIS.",
+    "intervencion": "Recuento semicuantitativo de células con tinción dual p16/Ki-67 frente a citología.",
+    "resultados": "AUC para CIN3+: 0,85 vs 0,77 al inicio y 0,81 vs 0,65 a 5 años. El riesgo de CIN3+ a 5 años va de menos del 1 % si es negativa a cerca del 40 % con ≥51 células positivas.",
+    "limitaciones": "Recuento manual. No se ha validado en la práctica habitual ni con lectura automatizada.",
+    "implicacion": "Una tinción dual negativa podría permitir espaciar los controles y un recuento alto, indicar colposcopia sin demora, pero los puntos de corte aún no son aplicables de forma directa."
+   },
+   "detalleFuentes": [
+    {
+     "titulo": "Resumen del artículo en PubMed",
+     "url": ""
+    }
+   ]
   },
   {
    "id": "43253995",
@@ -489,7 +1418,22 @@
    "ojo": "Sin efecto demostrado de la conservación en supervivencia global.",
    "nota": "",
    "doi": "10.1016/j.ijgc.2026.104965",
-   "url": ""
+   "url": "",
+   "practica": "refuerza",
+   "practicaPor": "Apoya la cirugía conservadora informada y el tratamiento en centros de referencia.",
+   "detalle": {
+    "poblacion": "585 pacientes con tumor de la granulosa del adulto (mediana de 51 años), el 90,3 % en estadio I. Cirugía conservadora en el 43,8 %.",
+    "intervencion": "Estudio multicéntrico retrospectivo de factores pronósticos.",
+    "resultados": "A 5 años, libre de enfermedad 78 % y supervivencia global 98 %. Se asociaron a la supervivencia libre de enfermedad el estadio, la citorreducción óptima, la cirugía no conservadora y el tratamiento en centro de referencia. En estadio I no se asociaron la vía de abordaje, la estadificación peritoneal ni la quimioterapia adyuvante.",
+    "limitaciones": "Retrospectivo, con posible sesgo de selección. Las recidivas de este tumor pueden ser tardías y 5 años se quedan cortos.",
+    "implicacion": "La conservación es defendible en estadio I si la paciente conoce el mayor riesgo de recidiva y acepta un seguimiento prolongado. Estos datos no muestran beneficio de la quimioterapia adyuvante en estadio I."
+   },
+   "detalleFuentes": [
+    {
+     "titulo": "Resumen del artículo en PubMed",
+     "url": ""
+    }
+   ]
   },
   {
    "id": "43229377",
@@ -515,7 +1459,22 @@
    "ojo": "Muestra pequeña; posible confusión.",
    "nota": "",
    "doi": "10.1111/jog.70640",
-   "url": ""
+   "url": "",
+   "practica": "todavia-no",
+   "practicaPor": "Asociación en 110 pacientes, con posible confusión: no cambia la indicación de la cirugía.",
+   "detalle": {
+    "poblacion": "110 pacientes con cáncer de ovario avanzado sometidas a citorreducción.",
+    "intervencion": "Factores asociados a empezar la quimioterapia más de 60 días después.",
+    "resultados": "49 (44,5 %) se retrasaron más de 60 días. La linfadenectomía aórtica se asoció al retraso: OR 2,71 (1,19–6,35). También fueron más frecuentes la cirugía hepática (35 % vs 13 %) y la intestinal (65 % vs 43 %). La complejidad quirúrgica global no fue un factor independiente.",
+    "limitaciones": "Pequeño y retrospectivo. La linfadenectomía puede ser un marcador de cirugía más extensa.",
+    "implicacion": "Prever desde antes de la cirugía el inicio de la quimioterapia, sobre todo si habrá linfadenectomía o resección intestinal."
+   },
+   "detalleFuentes": [
+    {
+     "titulo": "Resumen del artículo en PubMed",
+     "url": ""
+    }
+   ]
   },
   {
    "id": "43254102",
@@ -542,7 +1501,22 @@
    "ojo": "Puede no coincidir con el programa español.",
    "nota": "",
    "doi": "10.1016/j.gofs.2026.12.004",
-   "url": ""
+   "url": "",
+   "practica": "todavia-no",
+   "practicaPor": "Consenso francés: comprueba antes el programa de cribado de tu comunidad.",
+   "detalle": {
+    "poblacion": "Mujeres inmunodeprimidas. Alto riesgo: lupus, enfermedad reumática inflamatoria, enfermedad inflamatoria intestinal o esclerosis múltiple en tratamiento, y trasplante.",
+    "intervencion": "Consenso formal con 25 expertos y 63 revisores.",
+    "resultados": "En alto riesgo: citología anual de 25 a 29 años y prueba de VPH desde los 30, cada 3 años si es negativa, al menos hasta los 65. En enfermedad autoinmune sin tratamiento y en mujeres con VIH mayores de 30 años: igual que la población general.",
+    "limitaciones": "Recomendaciones de expertos pensadas para Francia, donde el calendario general puede diferir del español.",
+    "implicacion": "Recuerda preguntar por inmunosupresores en la consulta de cribado e identificar a quién corresponde un intervalo más corto."
+   },
+   "detalleFuentes": [
+    {
+     "titulo": "Resumen del artículo en PubMed",
+     "url": ""
+    }
+   ]
   },
   {
    "id": "43245037",
@@ -569,7 +1543,11 @@
    "ojo": "PubMed no ofrece resumen; recomendaciones no comentadas.",
    "nota": "",
    "doi": "10.1097/GME.0000000000002974",
-   "url": ""
+   "url": "",
+   "practica": "",
+   "practicaPor": "",
+   "detalle": {},
+   "detalleFuentes": []
   },
   {
    "id": "sabcs2026-gs2-4",
@@ -595,7 +1573,22 @@
    "ojo": "Congreso; mediana de 25 meses y grupos no comparables.",
    "nota": "",
    "doi": "",
-   "url": "https://ascopost.com/articles/2026/12-december/sabcs-2026-can-alnd-be-omitted-in-patients-with-breast-cancer-with-micrometastases-after-neoadjuvant-chemotherapy/"
+   "url": "https://ascopost.com/articles/2026/12-december/sabcs-2026-can-alnd-be-omitted-in-patients-with-breast-cancer-with-micrometastases-after-neoadjuvant-chemotherapy/",
+   "practica": "todavia-no",
+   "practicaPor": "No aleatorizado, con 25 meses de seguimiento: la omisión sigue sin estar establecida.",
+   "detalle": {
+    "poblacion": "595 mujeres de 27 centros italianos (2019–2025); 538 evaluables tras neoadyuvancia.",
+    "intervencion": "Sin linfadenectomía si el centinela quedaba sin enfermedad (346) o con micrometástasis (81). Linfadenectomía y radioterapia si la enfermedad residual era mayor (111).",
+    "resultados": "Recidivas: 7 de 81 (8,6 %) con micrometástasis, 16 de 346 (4,6 %) sin enfermedad residual y 13 de 111 (11,7 %) con enfermedad residual extensa. Sin diferencias significativas en supervivencia libre de recidiva, aunque la noticia no aporta HR ni intervalos.",
+    "limitaciones": "Datos de congreso conocidos por una noticia. Los grupos no son comparables entre sí, hay pocos eventos y el seguimiento es corto.",
+    "implicacion": "Tras neoadyuvancia, las micrometástasis en el centinela siguen siendo un caso para comité."
+   },
+   "detalleFuentes": [
+    {
+     "titulo": "Noticia de The ASCO Post sobre la comunicación GS2-4",
+     "url": "https://ascopost.com/articles/2026/12-december/sabcs-2026-can-alnd-be-omitted-in-patients-with-breast-cancer-with-micrometastases-after-neoadjuvant-chemotherapy/"
+    }
+   ]
   }
  ]
 }

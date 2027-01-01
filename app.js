@@ -5,6 +5,9 @@ const norm = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "
 const MES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
 const fecha = s => { const [a, m, d] = s.slice(0, 10).split("-").map(Number); return `${d} de ${MES[m - 1]} de ${a}`; };
 const FUENTE = { abstract: "Resumen del artículo en PubMed", congreso: "Congreso o noticia; aún sin artículo completo", secundaria: "Fuente secundaria", "sin-abstract": "Sin resumen disponible" };
+const PARTES = { contexto: "Por qué importa", poblacion: "A quién se estudió", intervencion: "Qué se hizo", resultados: "Qué se encontró", seguridad: "Seguridad", limitaciones: "Limitaciones", implicacion: "Qué hacer con esto" };
+const PIE = { cambia: "Cambia la práctica", refuerza: "Refuerza la práctica", "todavia-no": "Todavía no cambia la práctica" };
+const BASE = { texto: "Leído en el texto de la publicación", abstract: "Leído solo el resumen", congreso: "Congreso o noticia", secundaria: "Leído en una fuente secundaria" };
 const CLAVE = "mamaygine.marcas";
 
 let datos = null, marcas = {}, actual = null, vistaPrevia = "";
@@ -32,6 +35,8 @@ const ruta = () => location.hash.replace(/^#\/?/, "");
 const pulsado = b => b.getAttribute("aria-pressed") === "true";
 
 const cuenta = (n, uno, varios) => n + " " + (n === 1 ? uno : varios);
+const parrafos = t => t.split("\n").map(x => el("p", "", x));
+const fuera = (u, t) => { const x = el("a", "", t); x.href = u; x.target = "_blank"; x.rel = "noopener"; return x; };
 // Primera parte del dato, sin cortar dentro de un paréntesis.
 function principal(dato) {
   let p = 0;
@@ -42,8 +47,9 @@ function principal(dato) {
   return dato;
 }
 function coincide(a) {
-  const texto = norm([a.titular, a.mensaje, a.dato, a.ojo, a.cita, a.diseno, a.pmid, a.doi].join(" "));
+  const texto = norm([a.titular, a.mensaje, a.dato, a.ojo, a.cita, a.diseno, a.pmid, a.doi, a.practicaPor, ...Object.values(a.detalle || {})].join(" "));
   return (!$("organo").value || a.organos.includes($("organo").value)) && (!$("tema").value || a.temas.includes($("tema").value)) &&
+    (!$("practica").value || a.practica === $("practica").value) &&
     (!pulsado($("imp")) || a.imprescindible) && (!pulsado($("nol")) || !(marcas[a.id] || {}).leido) &&
     norm($("q").value).split(/\s+/).every(p => texto.includes(p));
 }
@@ -52,7 +58,7 @@ function item(a, organo) {
   x.href = "#/a/" + encodeURIComponent(a.id); x.dataset.o = organo || a.organos[0];
   t.append(el("h3", "", a.titular));
   if (a.dato) t.append(el("p", "", principal(a.dato)));
-  const pie = [nuevos.has(a.id) && !m.leido && "Nuevo", a.organos.map(o => datos.organos[o]).join(", "), a.temas.includes("guia") && "Guía", a.fuente === "congreso" && "Congreso", m.leido ? "Leído" : !nuevos.has(a.id) && "Sin leer", m.guardado && "Guardado"];
+  const pie = [nuevos.has(a.id) && !m.leido && "Nuevo", a.organos.map(o => datos.organos[o]).join(", "), a.temas.includes("guia") && "Guía", a.fuente === "congreso" && "Congreso", m.leido ? "Leído" : !nuevos.has(a.id) && "Sin leer", m.guardado && "Guardado", PIE[a.practica]];
   t.append(el("p", "pie", pie.filter(Boolean).join(" · ")));
   x.append(el("i"), t);
   return x;
@@ -81,6 +87,15 @@ function portada(out) {
   }
   out.append(el("h2", "", "Revisiones anteriores"), c);
 }
+// Lista de resúmenes por tema.
+function temas(l) {
+  const c = el("div", "caja");
+  for (const t of l) {
+    const x = el("a", "item"), d = el("div"); x.href = "#/t/" + t.id; x.dataset.o = t.organo;
+    d.append(el("h3", "", t.titulo), el("p", "pie", datos.organos[t.organo] + " · Al día a " + fecha(t.actualizado))); x.append(el("i"), d); c.append(x);
+  }
+  return c;
+}
 function pintarLista() {
   const r = ruta(), out = $("out"), [tipo, clave] = r.split("/");
   $("filtros").hidden = r !== "buscar"; $("atras").hidden = !clave && r !== "nuevos";
@@ -91,7 +106,7 @@ function pintarLista() {
     $("avisoTexto").textContent = imp ? cuenta(imp, "es imprescindible.", "son imprescindibles.") : "Desde tu última visita.";
   }
   $("instalar").hidden = !avisar || r !== "";
-  $("titulo").textContent = { buscar: "Buscar", guardados: "Guardados", nuevos: "Lo nuevo" }[r] || "Novedades";
+  $("titulo").textContent = { buscar: "Buscar", guardados: "Guardados", nuevos: "Lo nuevo", temas: "Temas" }[r] || "Novedades";
   out.textContent = "";
   if (!datos) return;
   const pon = (l, nodos, vacio) => {
@@ -100,26 +115,56 @@ function pintarLista() {
   };
   if (tipo === "o" && datos.organos[clave]) {
     const l = datos.articulos.filter(a => a.organos.includes(clave));
-    $("titulo").textContent = datos.organos[clave]; pon(l, porRevision(l, clave), "Todavía no hay artículos.");
+    const ts = (datos.resumenes || []).filter(t => t.organo === clave);
+    $("titulo").textContent = datos.organos[clave]; pon(l, [...(ts.length ? [el("h2", "", "Lo que se sabe hoy"), temas(ts)] : []), ...porRevision(l, clave)], "Todavía no hay artículos.");
   } else if (tipo === "r" && datos.revisiones.some(x => x.fecha === clave)) {
     const l = datos.articulos.filter(a => a.revision === clave);
     $("titulo").textContent = fecha(clave); pon(l, bloques(l), "Esta revisión no tiene artículos.");
   } else if (r === "buscar") {
     const l = datos.articulos.filter(coincide); pon(l, porRevision(l, $("organo").value), "Ningún artículo coincide. Prueba con menos filtros.");
+  } else if (r === "temas") {
+    const l = datos.resumenes || []; $("estado").textContent = "Lo que se sabe hoy, con referencias";
+    out.append(l.length ? el("div", "hueco") : el("p", "vacio", "Todavía no hay resúmenes."), ...(l.length ? [temas(l)] : []));
   } else if (r === "guardados") {
     const l = datos.articulos.filter(a => (marcas[a.id] || {}).guardado); pon(l, porRevision(l), "Todavía no has guardado nada. Abre un artículo y toca Guardar.");
   } else if (r === "nuevos") {
     const l = datos.articulos.filter(a => nuevos.has(a.id)); pon(l, porRevision(l), "No hay artículos nuevos desde tu última visita.");
   } else { $("atras").hidden = true; portada(out); }
 }
+// Vuelve a la pantalla anterior; si la app se abrió en esta, a la lista.
+let pasos = 0, regreso = false;
+function volver() { if (pasos) { regreso = true; pasos -= 2; history.back(); } else location.hash = "#/" + vistaPrevia; }
+function pintarTema(id) {
+  const f = $("ficha"), t = (datos.resumenes || []).find(x => x.id === id);
+  f.textContent = "";
+  const v = el("button", "volver", "‹ Volver"); v.type = "button"; v.onclick = volver;
+  if (!t) { f.append(v, el("p", "vacio", "Este tema no está en la versión descargada. Conéctate a internet y vuelve a abrirlo.")); return; }
+  const cab = el("header", "cab"); cab.dataset.o = f.dataset.o = t.organo;
+  cab.append(v, el("p", "", datos.organos[t.organo] + " · Al día a " + fecha(t.actualizado)), el("h1", "", t.titulo)); f.append(cab);
+  const bloque = (c, h, ...x) => { const d = el("section", "bloque " + c); if (h) d.append(el("h2", "", h)); d.append(...x); f.append(d); };
+  bloque("clave", "En breve", el("p", "", t.enBreve));
+  bloque("", "Lo que se sabe", ...t.puntos.flatMap(p => { const x = el("p", "", p.texto + " "); x.append(el("span", "refs", "[" + p.refs.join(", ") + "]")); return [el("h3", "sub", p.titulo), x]; }));
+  const ul = el("ul"); ul.append(...t.incertidumbre.map(x => el("li", "", x))); bloque("ojo", "Lo que no se sabe", ul);
+  const arts = t.articulos.map(i => datos.articulos.find(a => a.id === i)).filter(Boolean);
+  if (arts.length) f.append(el("h2", "", "Artículos comentados"), caja(arts, t.organo));
+  const ol = el("ol");
+  for (const r of t.referencias) {
+    const li = el("li"), u = r.doi ? "https://doi.org/" + encodeURI(r.doi) : r.pmid ? "https://pubmed.ncbi.nlm.nih.gov/" + r.pmid + "/" : r.url;
+    li.append(fuera(u, r.cita), el("p", "sec", BASE[r.base] + "." + (r.nota ? " " + r.nota : "")));
+    if (r.url && u !== r.url) { const p = el("p", "sec"); p.append(fuera(r.url, "Fuente consultada")); li.append(p); }
+    ol.append(li);
+  }
+  bloque("", "Referencias", ol);
+  bloque("", "Último cambio", el("p", "", fecha(t.actualizado) + ". " + t.cambio));
+}
 function pintarFicha(id) {
   const f = $("ficha"), a = datos.articulos.find(x => x.id === id);
   f.textContent = "";
   const v = el("button", "volver", "‹ Volver"); v.type = "button";
-  v.onclick = () => { location.hash = "#/" + vistaPrevia; };
+  v.onclick = volver;
   if (!a) { f.append(v, el("p", "vacio", "Este artículo no está en la versión descargada. Conéctate a internet y vuelve a abrirlo.")); return; }
   const [t, o] = vistaPrevia.split("/"), cab = el("header", "cab");
-  cab.dataset.o = t === "o" && a.organos.includes(o) ? o : a.organos[0];
+  cab.dataset.o = f.dataset.o = t === "o" && a.organos.includes(o) ? o : a.organos[0];
   cab.append(v, el("p", "", [...a.organos.map(x => datos.organos[x]), ...a.temas.map(x => datos.temas[x])].join(" · ")), el("h1", "", a.titular));
   f.append(cab);
   const bloque = (c, t, ...x) => { const d = el("section", "bloque " + c); d.append(el("h2", "", t), ...x); f.append(d); };
@@ -127,8 +172,16 @@ function pintarFicha(id) {
     const m = /^(.*?\d.*?)(; | (?=\())(.*)$/.exec(a.dato), resto = m && m[3];
     bloque("clave", "Dato clave", el("p", "cifra", m ? m[1] : a.dato), ...(resto ? [el("p", "", resto[0].toUpperCase() + resto.slice(1))] : []));
   }
+  if (a.practica) bloque("", "¿Cambia mi práctica?", el("p", "pr", datos.practica[a.practica]), el("p", "", a.practicaPor));
   if (a.mensaje) bloque("", "Mensaje", el("p", "", a.mensaje));
   if (a.ojo) bloque("ojo", "Ojo", el("p", "", a.ojo));
+  const partes = Object.entries(PARTES).filter(([k]) => (a.detalle || {})[k]);
+  if (partes.length) {
+    const fu = a.detalleFuentes.map((x, i) => { const p = el("p", "sec"); p.append(i ? "" : "Fuentes: ", x.url ? fuera(x.url, x.titulo) : x.titulo); return p; });
+    bloque("", "En profundidad", ...partes.flatMap(([k, h]) => [el("h3", "sub", h), ...parrafos(a.detalle[k])]), ...fu);
+  }
+  const ts = (datos.resumenes || []).filter(x => x.articulos.includes(id));
+  if (ts.length) f.append(el("h2", "", "Lo que se sabe hoy"), temas(ts));
   const dl = el("dl");
   for (const [k, x] of [["Diseño", a.diseno], ["Muestra", a.n], ["Nota", a.nota], ["Relevancia", datos.relevancia[a.relevancia]], ["Referencia", a.cita], ["PMID", a.pmid], ["DOI", a.doi], ["Fuente del resumen", FUENTE[a.fuente]]])
     if (x) dl.append(el("dt", "", k), el("dd", "", x));
@@ -155,25 +208,27 @@ function pintarFicha(id) {
   f.append(enlaces, acc, aviso);
 }
 function navegar() {
-  const r = ruta(), ficha = r.startsWith("a/"), acerca = r === "acerca";
-  if (actual !== null) scrolls[actual] = window.scrollY;
-  const volviendo = actual !== null && (actual.startsWith("a/") || actual === r);
+  const r = ruta(), tema = r.startsWith("t/"), ficha = tema || r.startsWith("a/"), acerca = r === "acerca";
+  if (actual !== null && actual !== r) { scrolls[actual] = window.scrollY; pasos = Math.max(0, pasos + 1); }
+  const recupera = regreso; regreso = false;
+  const volviendo = actual !== null && (/^[at]\//.test(actual) || actual === r);
   actual = r;
   $("lista").hidden = ficha || acerca; $("ficha").hidden = !ficha; $("acerca").hidden = !acerca;
-  if (ficha) { if (datos) pintarFicha(decodeURIComponent(r.slice(2))); $("ficha").focus({ preventScroll: true }); }
+  if (ficha) { if (datos) (tema ? pintarTema : pintarFicha)(decodeURIComponent(r.slice(2))); $("ficha").focus({ preventScroll: true }); }
   else if (!acerca) { vistaPrevia = r; pintarLista(); }
   // Al volver a una lista, recupera la posición; en el resto, empieza arriba.
   const portadaDesdeSeccion = r === "" && !ficha;
-  window.scrollTo(0, !ficha && !acerca && (volviendo || portadaDesdeSeccion) ? scrolls[r] || 0 : 0);
-  const base = ficha ? vistaPrevia : r, activa = "#/" + (["buscar", "guardados", "acerca"].includes(base) ? base : "");
+  window.scrollTo(0, recupera || (!ficha && !acerca && (volviendo || portadaDesdeSeccion)) ? scrolls[r] || 0 : 0);
+  const base = ficha ? vistaPrevia : r, activa = "#/" + (["buscar", "temas", "guardados", "acerca"].includes(base) ? base : "");
   document.querySelectorAll("#tabs a").forEach(a => a.getAttribute("href") === activa ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
 }
 function recibir(d) {
   if (d.version !== 1 || !Array.isArray(d.articulos)) throw new Error("formato");
   // Evita que el signo % quede solo al principio de una línea.
-  for (const a of d.articulos) for (const k of ["titular", "dato", "mensaje", "ojo"]) a[k] = a[k].replace(/ %/g, "\u00a0%");
+  const pega = o => { for (const k in o) if (typeof o[k] === "string") o[k] = o[k].replace(/ %/g, "\u00a0%"); else if (o[k] && typeof o[k] === "object") pega(o[k]); };
+  pega(d.articulos); pega(d.resumenes || []);
   datos = d;
-  for (const [id, op] of [["tema", d.temas], ["organo", d.organos]]) {
+  for (const [id, op] of [["tema", d.temas], ["organo", d.organos], ["practica", d.practica || {}]]) {
     const s = $(id), v = s.value; s.length = 1;
     Object.entries(op).forEach(([k, t]) => s.append(new Option(t, k))); s.value = v;
   }
@@ -199,7 +254,7 @@ const refrescar = async () => {
   }
 };
 $("refrescar").onclick = async () => { $("resultado").textContent = "Buscando…"; $("resultado").textContent = await refrescar(); };
-$("q").oninput = pintarLista; $("tema").onchange = $("organo").onchange = pintarLista;
+$("q").oninput = pintarLista; $("tema").onchange = $("organo").onchange = $("practica").onchange = pintarLista;
 $("verNuevos").onclick = () => { enterado(); location.hash = "#/nuevos"; };
 $("enterado").onclick = () => { enterado(); pintarLista(); };
 $("atras").onclick = () => { location.hash = "#/"; };

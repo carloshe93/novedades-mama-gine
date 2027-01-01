@@ -1,5 +1,5 @@
 // Cambia VERSION al modificar la app (no hace falta al publicar artículos nuevos).
-const VERSION = "mamaygine-3";
+const VERSION = "mamaygine-4";
 const APP = ["./", "app.css", "app.js", "manifest.webmanifest", "icono-180.png", "icono-192.png", "icono-512.png"];
 self.addEventListener("install", e => e.waitUntil(caches.open(VERSION)
   .then(c => c.addAll([...APP, "novedades.json"].map(u => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting())));

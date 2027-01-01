@@ -4,7 +4,7 @@ App web para iPhone con las novedades semanales en cáncer de mama y ginecológi
 
 **Instalarla:** abre la página en Safari, toca Compartir y elige «Añadir a pantalla de inicio».
 
-- `novedades.json`: artículos y revisiones, con referencia, PMID, DOI y resumen en español.
+- `novedades.json`: artículos, revisiones y resúmenes por tema, con referencia, PMID, DOI y resumen en español.
 - `exportar.py`: genera y valida ese archivo.
 - `index.html`, `app.css`, `app.js`, `sw.js`: la app. Al modificarla, cambia `VERSION` en `sw.js`.
 
